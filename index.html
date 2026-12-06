@@ -47,7 +47,7 @@ nav.top a{flex:none;font:500 15px "Alegreya Sans";color:var(--ink);text-decorati
 nav.top a:hover,nav.top a.on{background:var(--card);color:var(--gold2)}
 </style>
 <nav class="top"><div class="wrap"><b>ASHURYA</b>
-<a href="#inicio">Início</a><a href="#cronicas">Crônicas</a><a href="#panteao">Panteão</a><a href="#mapa">Mapa</a><a href="#forja">Forja de heróis</a><a href="#arena">Arena</a><a href="#mesa">Mesa do mestre</a></div></nav>
+<a href="#inicio">Início</a><a href="#cronicas">Crônicas</a><a href="#panteao">Panteão</a><a href="#povos">Raças e classes</a><a href="#mapa">Mapa</a><a href="#forja">Forja de heróis</a><a href="#arena">Arena</a><a href="#mesa">Mesa do mestre</a></div></nav>
 
 <style>
 .hero{position:relative;overflow:hidden;background:radial-gradient(ellipse at 20% 30%,#3b2e12 0,transparent 55%),radial-gradient(ellipse at 85% 70%,#1b3156 0,transparent 55%),var(--bg)}
@@ -90,25 +90,35 @@ nav.top a:hover,nav.top a.on{background:var(--card);color:var(--gold2)}
 
 <style>
 #cronicas{background:var(--bg2)}
-.tl{position:relative;margin-top:28px;display:grid;gap:16px}
-.tl::before{content:"";position:absolute;left:19px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--gold),var(--ember) 70%,#000)}
-.ev{position:relative;padding-left:56px}
-.ev .dot{position:absolute;left:8px;top:4px;width:24px;height:24px;border-radius:50%;background:var(--bg);border:2px solid var(--gold);display:grid;place-items:center;font:700 11px "Alegreya Sans";color:var(--gold)}
-.ev button{all:unset;cursor:pointer;display:block;width:100%}
-.ev button:focus-visible{outline:3px solid var(--sky);outline-offset:4px;border-radius:6px}
-.ev .era{font:500 13px "Alegreya Sans";color:var(--ember);text-transform:none}
-.ev h3{margin:.1em 0 .2em;font-size:22px}
-.ev .txt{max-height:0;overflow:hidden;transition:max-height .45s ease;color:var(--ink)}
-.ev.open .txt{max-height:600px}.ev .hint{font-size:14px;color:var(--mut)}
-.ev.open .hint{display:none}
-.ev.dark .dot{border-color:var(--ember);color:var(--ember)}
+.book{display:grid;grid-template-columns:minmax(220px,300px) minmax(0,1fr);gap:28px;margin-top:28px;align-items:start}
+.chs{position:sticky;top:76px;display:flex;flex-direction:column;gap:4px;padding:10px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.chs button{all:unset;cursor:pointer;display:grid;grid-template-columns:30px minmax(0,1fr);gap:8px;align-items:center;padding:9px 10px;border-radius:9px;font:500 15px/1.25 "Alegreya Sans";color:var(--ink);min-height:44px;box-sizing:border-box}
+.chs button span{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;border:1px solid var(--gold);font:700 12px "Alegreya Sans";color:var(--gold)}
+.chs button:hover{background:rgba(224,173,76,.08)}.chs button:focus-visible{outline:3px solid var(--sky)}
+.chs button.on{background:rgba(224,173,76,.16);color:var(--gold2)}.chs button.on span{background:var(--gold);color:#1a1206}
+.chs .prog{height:4px;border-radius:4px;background:#000;margin:8px 4px 2px;overflow:hidden}.chs .prog i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--ember));transition:width .4s}
+.page{position:relative;background:linear-gradient(180deg,#1a2440,#141c31);border:1px solid #6b5020;border-radius:16px;padding:clamp(22px,4vw,52px);box-shadow:0 30px 70px -40px #000}
+.page .num{font:500 14px "Alegreya Sans";color:var(--ember)}
+.page h3{font-size:clamp(26px,3.4vw,38px);margin:.2em 0 .1em}
+.page .meta{font:14px "Alegreya Sans";color:var(--mut);margin-bottom:1.4em}
+.page .txt{max-width:68ch;font-size:18px;line-height:1.72}
+.page .txt p{margin:0 0 1.05em}
+.page .txt>p:first-child::first-letter{float:left;font:900 64px/0.85 Cinzel;color:var(--gold);margin:6px 10px 0 0}
+.page blockquote{margin:1.3em 0;padding:14px 20px;border-left:3px solid var(--gold);background:rgba(224,173,76,.08);border-radius:0 10px 10px 0;font-style:italic;color:var(--gold2)}
+.page .law{margin:1.3em 0;padding:16px 20px;border:1px solid rgba(210,67,47,.5);border-radius:10px;background:rgba(210,67,47,.08);font:600 19px/1.5 "Alegreya";color:#ffd9cf;text-align:center}
+.page .shout{font:700 22px Cinzel;color:var(--gold2);text-align:center;margin:1.2em 0}
+.page ul.mon{list-style:none;padding:0;margin:1em 0 1.4em;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
+.page ul.mon li{padding:10px 12px;border-radius:10px;background:rgba(0,0,0,.25);font:15px "Alegreya Sans"}.page ul.mon b{display:block;color:var(--gold2);font-family:Cinzel}
+.page .nav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:28px;padding-top:18px;border-top:1px solid var(--line)}
+.page.turn .txt,.page.turn h3{animation:turn .55s ease}@keyframes turn{from{opacity:0;transform:translateX(24px)}}
+@media(max-width:860px){.book{grid-template-columns:1fr}.chs{position:static;flex-direction:row;overflow-x:auto;scroll-snap-type:x mandatory}.chs button{flex:none;scroll-snap-align:start;max-width:240px}.chs .prog{display:none}}
 </style>
 <section class="band" id="cronicas"><div class="wrap">
  <h2>As crônicas de Ashurya</h2>
- <p class="lead">Da forja do mundo até a ameaça que paira hoje. Toque em cada era para abrir o relato.</p>
- <div class="tl" id="tl"></div>
- <div style="margin-top:18px"><button class="btn ghost" id="tlAll">Abrir todas as eras</button></div>
+ <p class="lead">O primeiro capítulo do livro, completo: da forja do Panteão à ameaça que paira hoje sobre o continente. Escolha um capítulo ou siga a leitura em ordem.</p>
+ <div class="book"><nav class="chs" id="chs" aria-label="Capítulos das crônicas"></nav><article class="page" id="page" aria-live="polite"></article></div>
 </div></section>
+<script type="application/json" id="chData">[{"t": "A forja do Panteão", "p": ["Ashurya é um mundo tecido com os fios do impossível — onde os ventos cantam histórias de heróis, as montanhas sussurram segredos dos deuses e os oceanos guardam o eco de eras que jamais voltarão. Com suas cordilheiras titânicas, florestas milenares, mares infinitos, raças inumeráveis e culturas ancestrais, Ashurya não é apenas um mundo — é o palco perfeito para aventuras grandiosas e jornadas imortais. Dividido entre o Oriente e o Ocidente, Ashurya espelha o próprio equilíbrio do cosmos.", "No Ocidente, pulsa a diversidade dos povos, onde 13 grandes estados são regidos por reis que carregam o peso de linhagens milenares. No Oriente, repousam os 4 estados místicos, guardiões de saberes antigos e tradições orientais profundas, lar de raças moldadas pela alma da natureza e do espírito.", "Ao todo, Ashurya abriga 25 raças conhecidas, espalhadas por todo o continente — e não há solo intocado por vida. Cada pedaço de terra, cada vale ou deserto, respira a presença dos seres que nele habitam. Mas nenhuma criação tão vasta poderia simplesmente “existir”. Um mundo completo não nasce do acaso. Surge, então, a pergunta que ecoa em todos os cantos do continente, sussurrada em templos, murmurada em tavernas e gravada em pedras antigas:", "> Quem moldou este mundo tão vasto e magnífico? E que forças foram convocadas para dar forma à totalidade de Ashurya?", "As respostas não são muitas. Contudo, entre as relíquias do tempo, foram encontradas escrituras — textos sagrados preservados por civilizações antigas — que apontam para um nome escrito em luz e poder: Raazak, O Pai de Todos os Deuses. Representado por uma coroa dourada cravada de diamantes, símbolo de sua soberania absoluta, Raazak contemplou o vazio primordial e, tomado por uma vontade divina, decidiu transformá-lo. Do nada, criou o tudo: ergueu montanhas tão altas que tocam as estrelas, cavou mares onde dragões dormem, e deu forma até ao mais diminuto dos seres.", "Mas mesmo após forjar um mundo repleto de maravilhas, Raazak sentiu que algo essencial ainda faltava — algo que pudesse não apenas existir, mas comandar. Foi então que as raças de Ashurya nasceram, cada uma dotada de inteligência, vontade e identidade. Porém, o mistério paira até hoje: nenhuma escrita revela como cada raça foi criada. Raazak nunca compartilhou tais segredos com qualquer ser mortal ou imortal.", "Com o passar dos séculos, enquanto os povos floresciam, a ordem começou a ruir. O mundo se desequilibrava. Guerras explodiam. Mortes se acumulavam. Decisões impensadas ameaçavam desfazer tudo o que fora criado. Foi nesse momento que Raazak tomou uma decisão crucial — forjar seus filhos. Assim nasceram 19 Deuses, entidades imortais, filhos diretos de sua essência, cada um portando uma parcela de seu poder divino. A eles foi confiada a missão sagrada de guiar, proteger e julgar as ações de todas as raças, agindo sempre em unidade.", "Para conceder existência a tais seres e manter a vastidão de Ashurya viva, Raazak sacrificou parte de sua força primordial. Cada divindade, cada criatura, cada canto do mundo carrega um fragmento do Pai. Sua energia se fragmentou, sua força enfraqueceu — mas seu propósito permaneceu inabalável. Pois ele acreditava, com fé imutável, que seus filhos permaneceriam unidos, guiando Ashurya pelas trilhas do destino… até o fim de todos os tempos."]}, {"t": "A traição de Mahazu e a Grande Guerra", "p": ["Quando Raazak concluiu sua obra — a criação de Ashurya e de seus filhos divinos —, sua essência já havia sido diluída, seu poder drasticamente reduzido. Convencido de que seus herdeiros estavam prontos para guiar o mundo, o Pai de Todos os Deuses se retirou, entregando o destino de Ashurya nas mãos de seus 19 filhos. Por um tempo, a harmonia reinou entre os céus e a terra. Mas nas sombras do poder, brotou a semente da ambição.", "Entre os filhos de Raazak, havia um que se destacava: Mahazu, o mais poderoso entre os deuses. Seu desejo ardente de governar sozinho o mundo dos mortais transformou-se em traição. Com astúcia venenosa, ele tentou semear a discórdia entre seus irmãos e destronar o próprio pai. Contudo, nem todos os deuses se curvaram ao sussurro da rebelião. Alguns alertaram “o pai”, e com o apoio da maioria, Mahazu foi confrontado. Antes de sua queda, uma batalha colérica tomou os céus — um conflito divino de proporções apocalípticas. Montanhas ruíram. Mares invadiram terras sagradas. Cidades inteiras foram consumidas pelas chamas celestes. A criação de Raazak estava em ruínas.", "Após a queda de Mahazu, a paz se restabeleceu, mas Ashurya havia sido transformada em um mundo de cinzas e silêncio. Embora o traidor tivesse sido vencido e exilado, sua influência não se apagou. Há rumores de que outros deuses também caíram com ele — irmãos seduzidos pelo mesmo desejo de poder. O que é certo é que Raazak, diante da traição de seu próprio sangue, tomou novamente as rédeas do destino de Ashurya. Mas desta vez, ele impôs uma nova e inquebrável lei:", "➢ Jamais um deus poderia interferir diretamente no comando do mundo mortal.", "Todos os deuses, relutantes ou não, aceitaram essa ordem sagrada. Aqueles que ousassem quebrá-la seriam punidos com severidade divina. Mahazu, banido, não participou desse pacto.", "Mesmo exilado, o poder do Deus caído persistia. Reduzido, sim — mas ainda assim temível. Era forte o bastante para enfrentar até o próprio pai em combate. E, das profundezas onde jazia, começou a corromper os seres de Ashurya com suas ideias sombrias.", "Novamente, o mundo mergulhou em guerras. Povos inteiros foram destruídos. A sombra do caos retornava. Os deuses, impossibilitados de agir diretamente, reuniram-se com o pai. Uma solução precisava ser criada. Então, o Pai dos Deuses concebeu um plano audacioso:", "➢ Forjar uma força mortal, nascida para a batalha, treinada desde o berço para defender o mundo.", "Assim nasceram os Guerreiros Especiais de Ashurya. Essa força sagrada tornou-se o escudo da criação. Guerreiros com autoridade para derrubar reis, se necessário. Homens e mulheres de poder lendário e honra inabalável. Foram divididos em dois grandes grupos: do centro ao norte do Ocidente, comandava Zervaz Rofav, um titânico cuja bravura estremecia os campos de batalha. Do centro ao sul, liderava Rathar Tiáso, um elfo negro de habilidades monstruosas e espírito inquebrantável. Ambos se consideravam irmãos, forjados juntos na mesma chama, companheiros inseparáveis desde os primeiros dias da Ordem. Sob a liderança desses titãs, Ashurya renasceu das cinzas.", "Mahazu, enfurecido, sabia que seu domínio estava ameaçado. Mas então, ele viu algo. No sul, Rathar e seus guerreiros eram impecáveis — incorruptíveis. No norte, porém... Zervaz tinha uma fraqueza: a sede pelo poder supremo. Disfarçado, o Deus caído se aproximou de Zervaz. Usando palavras sutis, alimentou a ambição do titã. Quando já havia conquistado sua confiança, revelou sua verdadeira identidade e lhe ofereceu o domínio absoluto sobre Ashurya. Zervaz hesitou. Mas sabia que, com os deuses omissos, apenas Rathar poderia desafiá-lo. Um único obstáculo entre ele e a glória eterna. Convencido, aceitou o pacto sombrio.", "Meses se passaram. Um a um, os reinos do norte caíram. Zervaz tomou tronos, esmagou reis e dominou a região central, preparando-se para a guerra contra seu antigo irmão. Sabia que, se matasse Rathar, nada mais se interporia entre ele e o domínio total de Ashurya.", "E assim, a guerra começou!!!!!!", "As forças de Zervaz marcharam para o sul. Mas Rathar os esperava. O combate foi devastador. Meses de batalhas sangrentas, onde os Guerreiros Especiais se enfrentaram em campos encharcados de sangue e lamento. De um lado, Zervaz, com o apoio sombrio de Mahazu. Do outro, Rathar, com a força de todos os reinos ainda livres.", "Após seis meses de destruição, a região central foi devastada. Grande parte dos Guerreiros Especiais tombou. E então, os dois colossos se enfrentaram. O duelo final.", "Zervaz foi derrotado!!!!!", "Mas no momento decisivo, Rathar hesitou em matar seu antigo irmão. Essa fraqueza selou o destino da batalha. Mahazu emergiu das sombras e, em um lampejo, resgatou seu pupilo da morte certa. Consumido pela dor da traição e devastado pelas feridas, Rathar desapareceu. Muitos acreditam que foi levado por Gorom, o Deus da Justiça, para um descanso merecido.", "Ashurya, mais uma vez, estava indefesa!!!!!", "Mas Mahazu não teve tempo para comemorar. Raazak, mais uma vez, interveio. Com fúria ancestral, aprisionou o Deus caído nas profundezas do submundo, selando-o com cadeias forjadas no próprio núcleo do mundo. O traidor estava banido!", "Mas o preço foi alto. Raazak, desiludido com os mortais, decidiu não reviver os Guerreiros Especiais. Apesar de seu valor, a ambição de um único homem quase destruiu o mundo novamente. O Pai dos Deuses compreendeu:", "➢ “Enquanto houver vontade mortal, haverá sede de poder.”"]}, {"t": "O Ocidente após a Grande Guerra", "p": ["Muitos anos se passaram desde o fim da Grande Guerra, e o silêncio que antes dominava as terras ocidentais foi lentamente quebrado pelo pulsar da vida que teimava em renascer. Em meio às ruínas e escombros, almas dotadas de uma força incomum e espírito de liderança surgiram, unindo grupos dispersos e isolados. Aos poucos, esses grupos encontraram seus cantos no vasto continente de Ashurya, e foi assim que nasceram as primeiras cidades do Ocidente pós-guerra: Aran, Slavatoggia, Musonza e Mitsuli.", "Essas cidades, embora distintas em tamanho e natureza, firmaram alianças que impulsionaram o progresso. A devastação deu lugar a novas construções, as terras outrora desertas voltaram a ser povoadas, e o comércio, a cultura e a força militar floresceram novamente. O Ocidente despertava para uma nova era de esperança e prosperidade.", "Aran, sob a liderança firme e autoritária de Dardanos Aran — um humano de força sobre-humana e mente aguçada — emergiu como a joia e capital desse renascimento. Estendendo-se por toda a faixa central do continente e invadindo parte do território sul, Aran era a maior e mais organizada das cidades. Seu povo, conhecido por sua inteligência e disciplina, garantiu que a cidade liderasse o caminho da evolução e riqueza, conquistando, assim, o título de capital do Ocidente.", "Logo atrás de Aran estava Slavatoggia, governada pelo enigmático e poderoso energizador Ellafrick Slavatoggia. Seu dom de persuasão e carisma fazia com que as massas se curvassem a sua vontade. Embora menor em extensão territorial e população que Aran, Slavatoggia dominava toda a faixa sul do continente, e sua força produtiva a tornava uma rival digna da capital. No entanto, a hegemonia intelectual e o poderio de Aran mantinham a supremacia no Ocidente.", "Mais ao norte, nas terras geladas que poucos ousavam habitar, Musonza e Mitsuli mantinham seu domínio com mão de ferro. Roondar Musonza, um anão de força monstruosa e resistência inabalável, governava a parte leste da região glacial, enquanto Drasham Mitsuli, um gigante cuja presença fazia até os mais corajosos recuarem, comandava o oeste. Ambas as cidades viviam isoladas, focadas na sobrevivência e proteção de seus territórios congelados, mantendo sua própria ordem em meio ao rigor implacável do gelo.", "Assim, com líderes de pulso firme e povos determinados, o Ocidente de Ashurya renasceu das cinzas da guerra, pronto para enfrentar os novos desafios que o destino reservava."]}, {"t": "A revolução no Ocidente", "p": ["Cinco décadas haviam se passado desde o renascimento das cidades ocidentais. A paz parecia sólida, o progresso inabalável. Contudo, sob a superfície das muralhas erguidas com suor e esperança, fervilhava um descontentamento crescente. Três das quatro grandes cidades — Aran, Slavatoggia e Musonza — mergulhavam silenciosamente em sua própria tormenta: revoluções internas que ameaçavam desmoronar tudo o que fora construído com tanto esforço. Argoz Aran, Ellafrick Slavatoggia e Roondar Musonza, descendentes diretos dos grandes fundadores, enfrentavam o caos dentro de suas fronteiras. Rebeliões, assassinatos e incêndios viraram rotina. Em cada canto, o clamor por mudança ecoava com força. Os povos já não se contentavam com o poder centralizado, exigiam terras, liberdade e voz. Mitsuli, isolada no gélido oeste, manteve-se distante da crise, protegida pela honradez e equilíbrio de seu líder — um guerreiro que optou pela neutralidade e pela preservação da ordem.", "Diante do colapso iminente, os três líderes decidiram se reunir em segredo. Após dias de intensos debates e ameaças veladas, chegaram a um acordo histórico: entregariam terras aos líderes revolucionários, em troca de paz duradoura. Um pacto ousado, que poderia significar tanto o fim da guerra civil quanto a fragmentação total do poder.", "O tratado foi apresentado aos líderes revolucionários... e, surpreendentemente, aceito. Assim, surgiram dez novas cidades no Ocidente. Slavatoggia, o epicentro da revolução, foi dividida em seis partes: Arabaux, liderada por Masdra Arabaux (humano), Metvennia, comandada por Bertton Metvennia (elfo), Novaya, sob o domínio de Lautho Novaya (energizador), Dumblaine, guiada por Venra Dumblaine (humano), Alterorp, governada por Thorda Alterorp (humano). Essas cidades ocuparam a vasta região sul do continente.", "Aran também foi repartida. Surgiram: Dunoon, comandada por Ashe Dunoon (elfo), Ghorein, liderada por Grinack Ghorein (dragoniano azul). De Musonza emergiram: Dakhala, sob o comando de Krosgar Dakhala (anão), Kapsali, regida por Deathrus Kapsali (titânico).", "Com isso, o Ocidente passou a contar com 13 cidades, mantendo Aran como capital geral — símbolo ainda poderoso, mesmo diante da descentralização. A paz reinou novamente. Cada cidade, agora autônoma, passou a evoluir ao ritmo da ambição de seus novos líderes. Apesar de tensões políticas aqui e ali, a estabilidade fora restaurada. Aran e Slavatoggia permaneceram como os dois grandes polos de poder, riqueza e influência em Ashurya. A paz, porém, como tudo em Ashurya, nunca durava para sempre."]}, {"t": "Aran entra em guerra com as cidades do sul", "p": ["Cem anos atrás, o destino do Ocidente novamente balançou à beira do abismo. Khotrus Aran, bisneto de Dardanos, assumiu o trono de Aran com uma visão completamente diferente de seus antecessores. Onde Dardanos buscava equilíbrio e aliança, Khotrus via submissão e fraqueza. Convicto de que sua cidade era o verdadeiro pilar de Ashurya, Khotrus rompeu com os pactos antigos. Proibiu a entrada de estrangeiros, isolou economicamente sua capital e parou de dividir as riquezas geradas. A arrogância crescia com cada decreto, até que a tensão explodiu.", "Quando diplomatas de Slavatoggia e Arabaux foram aprisionados ao tentarem negociar a paz, a última linha da diplomacia foi rompida. As doze outras cidades se uniram e declararam guerra à tirania de Aran.", "Assim começou a Segunda Grande Guerra do Ocidente!!!!!", "Aran, com seu imenso poder militar e recursos acumulados, enfrentava agora a coalizão das cidades do sul. As cidades do norte, ainda dependentes da estrutura econômica de Aran, permaneceram neutras, assim como Dunoon, fiel às suas próprias leis.", "Por anos, os campos do Ocidente se tornaram cemitérios silenciosos. De dia, exércitos marchavam e batalhas explodiam; à noite, negociadores tramavam e sabotadores agiam nas sombras. Khotrus, mergulhado em sua própria loucura de grandeza, avançava sem remorso. Mas o sul resistiu. E contra-atacou. Até que, finalmente, Aran caiu. Khotrus foi capturado, julgado por seus crimes e executado. O coração do império havia tombado.", "Após algum tempo de discussão, com todos os líderes dos estados vencedores, Slavatoggia foi coroada como a nova capital do Ocidente, símbolo de resistência e diplomacia. Mas a vitória teve um preço altíssimo. Exércitos dizimados, economias colapsadas e uma geração inteira marcada pela guerra. Até mesmo as cidades neutras sofreram: sem comércio, sem abastecimento, presas no próprio orgulho. O Ocidente, mais uma vez, sangrava. E caberia, novamente, aos seus líderes — novos ou antigos — reconstruir o que restou."]}, {"t": "Um novo começo para o Ocidente", "p": ["Durante duas longas décadas, a outrora poderosa cidade de Aran permaneceu sem um verdadeiro líder — sem um herdeiro digno ou alguém que erguesse sua bandeira com legitimidade. Mas então surgiu Aldun Nieloc, um elfo negro mago, nascido nas sombras de Aran, mas sem laços com os antigos senhores. Não era herdeiro de sangue, mas sim de confiança. Os comandantes das grandes cidades o escolheram por unanimidade silenciosa, pois sua atuação como diplomata já o havia feito essencial à paz frágil do Ocidente.", "No entanto, Aldun era mais do que deixava transparecer. Por trás da máscara de diplomacia, havia um estrategista silencioso. Ao olhar para os restos valiosos de Aran — sua cultura, sua história e sua força — ele passou a acreditar que a cidade poderia, um dia, retomar seu lugar como capital do Ocidente. Diferente do tirano Khotrus Aran, Aldun preferiu agir com sutileza. Plantou a ideia entre seus sucessores, cultivando o sonho de ver Aran novamente como a joia ocidental, sem precisar empunhar a espada... ainda.", "As outras cidades, por sua vez, lutavam para se reerguer após a Segunda Guerra Ocidental, e algumas — especialmente as do sul — nunca perdoaram Aran pelo conflito. A paz, embora presente, era tênue. Havia rachaduras invisíveis entre os territórios, e os ventos da desconfiança sopravam forte.", "Agora, um novo comandante ascendeu ao trono de Aran. Seus discursos lembram os de Khotrus. Suas ações, ainda veladas, já causam inquietação. Ele conquistou o apoio das cidades do norte e do centro. E se seus planos forem levados adiante, uma nova guerra pode despontar no horizonte — uma guerra muito mais devastadora do que qualquer outra vista até agora."]}, {"t": "O Oriente", "p": ["O Oriente de Ashurya permanece envolto em névoas de mistério. Muito pouco se sabe sobre a fundação de Komaura, Nishiko, Akasari e Dosaki. Após o cataclismo da Guerra do Panteão, que quase varreu o mundo da existência, líderes visionários decidiram reconstruir o Oriente com as próprias mãos, recusando qualquer ajuda do Ocidente — uma independência que permanece até hoje. Das cinzas da destruição, surgiram três cidades fortes. A exceção foi Nishiko, ignorada por sua localização remota, oculta por trás das Montanhas Glaciais, onde o clima ártico afastava qualquer interesse. Durante a Primeira Grande Guerra, os territórios orientais se prepararam para enfrentar as forças de Chonan — nome pelo qual Mahazu era conhecido ali — lideradas pelo temido Zerfaz. Mas o confronto jamais veio: o inimigo foi derrotado no Ocidente. Assim, o Oriente seguiu seu próprio caminho. Komaura, desde então, ergueu-se como o coração financeiro do Oriente. Foi a única cidade a manter laços comerciais com o Ocidente após o fim da guerra, sendo essencial na reconstrução de diversas regiões. Com isso, cresceu em riqueza e influência, tornando-se um império dentro de fronteiras discretas.", "Na Segunda Guerra Ocidental, o Oriente novamente se manteve neutro, esperando o momento certo para colher os frutos. Todos os três estados lucraram com os despojos da guerra, mas nenhum como Komaura, que cresceu ainda mais. Akasari e Dosaki, no entanto, tornaram-se vassalas econômicas do poderio de Komaura.", "Mas engana-se quem pensa que a paz reinava no Oriente. Houve um tempo em que o sangue correu pelas ruas como rios rubros. Dois caminhos opostos colidiram: os samurais de Komaura e os ninjas do sul. O conflito, nascido da divergência entre códigos de honra e da busca pelo domínio, tornou-se uma guerra total. Os ninjas, ressentidos com o crescente poder dos samurais, lançaram ataques sombrios sobre a cidade sagrada. Em resposta, o comandante Sanuy Kinaga liderou uma ofensiva impiedosa, buscando o líder ninja Kyou Mizutani.", "A batalha que se seguiu se tornou lenda e maldição. A terra ficou marcada pelas cinzas de corpos queimados, e o ódio entre as duas classes se cristalizou no tempo. Ninjas e samurais passaram a nascer com o fardo do conflito: um jamais poderia coexistir com o outro. Com o tempo, os ninjas foram empurrados para o norte, até Nishiko, onde iniciaram uma nova era — a ascensão fria e silenciosa de um estado ninja. Hoje, Nishiko é um dos únicos territórios verdadeiramente independentes de Komaura, graças à astúcia de seus assassinos e mestres das sombras. Enquanto isso, Akasari e Dosaki continuam sendo satélites orbitando a poderosa estrela de Komaura, amparadas economicamente, mas sem verdadeira autonomia.", "Mesmo agora, as sombras ainda se movem entre as muralhas. Os samurais consideram os ninjas criminosos sem honra. Quando um é encontrado, é executado sumariamente, sem julgamento. Esta guerra velada, que já atravessou séculos, é a grande ferida do Oriente — um veneno que impede o florescimento completo de sua glória.", "Ironia cruel: mesmo com os escombros ainda visíveis no Ocidente, é ele quem avança mais rapidamente na reconstrução, enquanto o Oriente, com todo seu poder e sabedoria, permanece enredado por rivalidades ancestrais. E, talvez, Komaura torça secretamente por uma nova guerra no Ocidente... pois toda vez que os outros sangram, ela prospera."]}, {"t": "A grande preocupação de toda Ashurya", "p": ["Jamais houve catástrofe maior do que a Grande Guerra que marcou Ashurya, incendiada pela fúria de Mahazu, o Deus do Submundo. O Ocidente ardeu em ruínas, marcado pelo sangue e pelas chamas da destruição. O Oriente, embora poupado do massacre direto, sabe em seu âmago que, se Zarfaz tivesse caído ante Rathar, nada restaria — nem mesmo o próprio mundo.", "Hoje, o Panteão mergulha em um silêncio sombrio e pesado, tão profundo quanto a escuridão que cerca Mahazu. Poucos falam abertamente, mas o temor cresce: se o deus caído vencer Raazak, Ashurya será consumida por completo. Seu ódio queima mais feroz do que qualquer conflito político — um ódio contra irmãos, contra o Pai e, sobretudo, contra os mortais. Ninguém sabe quem ainda caminha fielmente ao lado de Raazak. Quantos corações divinos foram corrompidos pelo veneno da traição? O mundo vive na incerteza, e os sacerdotes suplicam incessantemente pela proteção do Pai dos Deuses e seus filhos.", "No Oriente, as forças se preparam, reunidas para enfrentar o que virá no dia em que Mahazu se soltar novamente — um dia temido por todos, pois se sabe que nenhum exército mortal resistirá sem o auxílio divino.", "Baseado em tudo que fora dito acima, ninguém sabe o que acontecerá se Mahazu arranjar um meio de atacar novamente. Será que ele conseguiria derrotar Raazak????? Quais os deuses do panteão que ficariam do lado do pai???? E por que Zarfaz foi levado por Mahazu???? E pra onde ele fora levado???? São perguntas que hoje não podemos responder. Mas a única certeza que temos é a de que Mahazu quer vingança, e que se ele conseguir, Ashurya poderá ser destruída.", "Será que isso poderá acontecer algum dia???"]}, {"t": "O Dia do Renascimento e o Calendário Ashuryano", "p": ["Há mais ou menos 1 década atrás, o mundo de Ashurya, principalmente o ocidente , vivenciou um grande perigo. Um ser chamado Sarr, que se auto denominava um Deus, quase destruiu todos os estados, com seu imenso poder. Milhares de seres morreram, outros foram feitos de reféns, para a realização de sacrifícios, tudo com o abjetivo muito claro. A conquista de Ashurya. Ocorreram muitas lutas contra este mal, e graças a um grupo de heróis, Sarr fora derrotado, e o mundo pode viver momentos de paz. O dia em que o mal tora derrotado, ficou conhecido como “O dia do renascimento”.", "Após 1 década, todos os reis de nosso mundo, concordaram em criar algo, que fizesse menção ao dia do renascimento, e ao mesmo tempo, fosse bastante útil a vida de cada ser. Algo que contaria o tempo vivido, valorizando o passado, ajudando o presente a virar um futuro melhor. Fora criado o Calendário Ashuryano. A partir de então, o tempo iria ser classificado como dia, mês e ano, facilitando a vida de todos.", "O calendário possui 11 meses, onde cada mês, fora denominado com o nome de um animal, usando sua principal característica, terá uma quantidade de dias com duração de 24 horas. Ao todo, somando-se os dias totais, completaria-se o ano (372 dias). Abaixo, o calendário Ashuryano , com seus meses definidos e total de dias, de cada um.", "•   Dragão (1° mês do ano) - 60 dias de duração | Mês da imponência", "•   Raposa (2° mês do ano) - 24 dias de duração | Mês da inteligência", "•   Coelho (3° mês do ano) - 18 dias de duração | Mês da fertilidade", "•   Leão (4° mês do ano) - 30 dias de duração | Mês da liderança", "•   Águia (5° mês do ano) - 36 dias de duração | Mês da coragem", "•   Tartaruga (6° mês do ano) - 66 dias de duração | Mês da longevidade", "•   Peixe (7° mês do ano) - 18 dias de duração | Mês da bondade", "•   Hiena (8° mês do ano) - 24 dias de duração | Mês da furtividade", "•   Lobo (9° mês do ano) - 30 dias de duração | Mês da coletividade", "•   Urso (10° mês do ano) - 36 dias de duração | Mês da força", "•   Serpente (11° mês do ano) - 30 dias de duração | Mês da mudança para um outro ano", "Atualmente, no exato momento em que escrevo está parte da história, estamos no 11° dia, do mês do dragão, no ano 10 a.r. (após o renascimento). Está sigla (a.r.) será sempre acompanhada do número do ano, em homenagem aquele dia histórico, onde um rinoceronte guerreiro, um titânico bárbaro, um halflin ladino, um humano clérigo e um elfo do norte ninja, derrotaram o terrível mal que assolava Ashurya."]}]</script>
 
 <style>
 .gods{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin-top:26px}
@@ -121,13 +131,23 @@ nav.top a:hover,nav.top a.on{background:var(--card);color:var(--gold2)}
 .raazak{display:flex;gap:18px;align-items:center;padding:18px 20px;border:1px solid #6b5020;border-radius:12px;background:linear-gradient(90deg,rgba(224,173,76,.14),transparent)}
 .crown{flex:none;width:64px;height:52px}
 .lb{position:fixed;inset:0;z-index:50;background:rgba(3,5,10,.92);display:none;place-items:center;padding:16px}
-.lb.on{display:grid}.lb img{max-width:min(100%,900px);max-height:84vh;border-radius:8px;box-shadow:0 0 0 1px #6b5020}
+.lb.on{display:grid}.lb img{max-width:100%;max-height:78vh;border-radius:8px;box-shadow:0 0 0 1px #6b5020;justify-self:center}
+.lbw{width:min(100%,1120px);max-height:100%;display:flex;flex-direction:column}
+.lbx{display:grid;gap:20px;align-items:center;min-height:0}
+.lbx.info{grid-template-columns:minmax(0,1.05fr) minmax(280px,.95fr)}
+.lbi{background:var(--card);border:1px solid #6b5020;border-radius:14px;padding:20px 22px;max-height:78vh;overflow:auto;font-size:16px}
+.lbi h3{font-size:28px;margin:0 0 .1em}.lbi .sub{font:500 14px "Alegreya Sans";color:var(--sky);margin-bottom:12px}
+.lbi .kv{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;margin:12px 0}
+.lbi .kv div{background:rgba(0,0,0,.25);border-radius:8px;padding:7px 10px;font:13px "Alegreya Sans";color:var(--mut)}.lbi .kv b{display:block;font:700 18px Cinzel;color:var(--ink)}
+.lbi h4{font:700 15px Cinzel;color:var(--gold2);margin:14px 0 6px}.lbi ul{margin:0;padding-left:1.1em}.lbi li{margin:3px 0}
+.lbi .sp{display:grid;gap:6px}.lbi .sp div{padding:8px 11px;border-radius:9px;background:rgba(95,168,232,.08);border:1px solid rgba(95,168,232,.25);font:14.5px "Alegreya Sans"}.lbi .sp b{color:#bfe0ff}
+@media(max-width:820px){.lb{place-items:start center;overflow:auto}.lbx.info{grid-template-columns:1fr}.lb img{max-height:52vh}.lbi{max-height:none}}
 .lb .bar{display:flex;gap:10px;justify-content:center;margin-top:12px}
 .god{transition:transform .25s ease,box-shadow .25s;transform-style:preserve-3d}
 .god:hover{box-shadow:0 0 0 1px var(--gold),0 18px 40px -12px rgba(224,173,76,.55)}
 .god::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(255,235,180,.28),transparent 45%);opacity:0;transition:opacity .25s;pointer-events:none}
 .god:hover::after{opacity:1}
-.god[data-i="19"]:hover{box-shadow:0 0 0 1px var(--ember),0 18px 40px -10px rgba(210,67,47,.8)}
+.god[data-g="mahazu"]:hover{box-shadow:0 0 0 1px var(--ember),0 18px 40px -10px rgba(210,67,47,.8)}
 .lb.on img{animation:lbIn .45s cubic-bezier(.2,.7,.2,1)}
 @keyframes lbIn{from{opacity:0;transform:scale(.86) rotateX(8deg)}}
 .lb{transition:background .3s}
@@ -141,7 +161,24 @@ nav.top a:hover,nav.top a.on{background:var(--card);color:var(--gold2)}
  <div><h3 style="margin:0">Raazak, o Pai de Todos os Deuses</h3><div class="small" style="font-size:15px">Representado pela coroa dourada cravada de diamantes. Criou o mundo do nada e entregou parte da própria força para dar vida às raças e aos filhos.</div></div></div>
  <div class="gods" id="gods"></div>
 </div></section>
-<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Retrato do deus"><div><img id="lbImg" alt=""><div class="bar"><button class="btn ghost" id="lbPrev">Anterior</button><button class="btn" id="lbClose">Fechar</button><button class="btn ghost" id="lbNext">Próximo</button></div></div></div>
+<style>
+#povos{background:var(--bg2)}
+.gh{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:34px 0 0;font-size:26px}.gh small{font:500 15px "Alegreya Sans";color:var(--mut)}
+.god.pv img{object-position:50% 22%}
+.god.pv .grp{position:absolute;inset:8px auto auto 8px;padding:2px 9px;border-radius:20px;font:600 12px "Alegreya Sans";background:rgba(11,15,28,.82);color:var(--gold2);border:1px solid rgba(224,173,76,.4)}
+.god.pv .grp.m{color:#bfe0ff;border-color:rgba(95,168,232,.5)}.god.pv .grp.l{color:#ffc4b8;border-color:rgba(210,67,47,.5)}
+#clsFilt{margin-top:14px}
+</style>
+<section class="band" id="povos"><div class="wrap">
+ <h2>Raças e classes</h2>
+ <p class="lead">Os povos de Ashurya e os caminhos que um herói pode seguir, com a arte do livro. Toque numa carta para ver o retrato inteiro, os traços, as habilidades e as magias, e leve a escolha direto para a forja.</p>
+ <h3 class="gh">As raças <small>porte, traços e magias raciais</small></h3>
+ <div class="gods" id="raceGrid"></div>
+ <h3 class="gh">As classes <small>místicos, peritos e lutadores</small></h3>
+ <div class="filters" id="clsFilt"></div>
+ <div class="gods" id="clsGrid"></div>
+</div></section>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Retrato ampliado"><div class="lbw"><div class="lbx" id="lbx"><img id="lbImg" alt=""><div class="lbi" id="lbInfo" hidden></div></div><div class="bar"><button class="btn ghost" id="lbPrev">Anterior</button><button class="btn" id="lbClose">Fechar</button><button class="btn ghost" id="lbNext">Próximo</button></div></div></div>
 
 <style>
 #mapa{background:var(--bg2)}
@@ -272,14 +309,26 @@ label.f select,label.f input{width:100%;color:var(--ink)}
 #arena.quake{animation:quake .5s}@keyframes quake{25%{transform:translate(3px,-2px)}50%{transform:translate(-3px,2px)}75%{transform:translate(2px,1px)}}
 .burst{position:fixed;width:8px;height:8px;border-radius:50%;pointer-events:none;z-index:60;animation:burst 1.2s ease-out forwards}
 @keyframes burst{to{transform:translate(var(--x),var(--y)) scale(.3);opacity:0}}
-.log p{animation:logIn .35s ease}@keyframes logIn{from{opacity:0;transform:translateX(-12px)}}
+.log p{animation:logIn .35s ease}
+.acts .btn.on{background:rgba(95,168,232,.18);border-color:var(--sky);color:#cfe8ff}
+#spells{margin:-6px 0 18px}
+.spg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px}
+.spb{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:3px;padding:12px 14px;border-radius:12px;background:linear-gradient(160deg,#1c2f55,#141f38);border:1px solid rgba(95,168,232,.45);font-family:"Alegreya Sans";min-height:44px;transition:transform .2s,box-shadow .2s;animation:paneIn .35s ease both}
+.spb b{font:700 16px Cinzel;color:#d8ecff}.spb i{font-style:normal;font-size:13px;color:#9fd4ff}.spb small{font-size:13.5px;color:var(--mut);line-height:1.35}
+.spb.kar{background:linear-gradient(160deg,#3a1f4f,#1e1430);border-color:rgba(197,155,255,.5)}.spb.kar b{color:#ecdcff}.spb.kar i{color:#d9b6ff}
+.spb:not([disabled]):hover{transform:translateY(-3px);box-shadow:0 10px 26px -10px rgba(95,168,232,.7)}
+.spb[disabled]{opacity:.45;cursor:not-allowed}.spb:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.efx{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin-top:8px}.efx span{font:600 12px "Alegreya Sans";padding:2px 9px;border-radius:20px;background:rgba(95,168,232,.15);color:#bfe0ff;border:1px solid rgba(95,168,232,.35)}.efx span.bad{background:rgba(210,67,47,.15);color:#ffc4b8;border-color:rgba(210,67,47,.4)}
+.dmg.heal{color:#7dffa8;text-shadow:0 2px 0 #000,0 0 18px rgba(80,255,140,.7)}.dmg.buf{color:#9fd4ff;font-size:24px;text-shadow:0 2px 0 #000,0 0 16px rgba(95,168,232,.8)}
+.fighter.glowH{animation:glowH .7s}@keyframes glowH{40%{box-shadow:0 0 0 2px #5fbf7f,0 0 40px rgba(95,191,127,.7)}}
+.fighter.glowB{animation:glowB .7s}@keyframes glowB{40%{box-shadow:0 0 0 2px var(--sky),0 0 40px rgba(95,168,232,.7)}}@keyframes logIn{from{opacity:0;transform:translateX(-12px)}}
 .ev .dot{transition:background .3s,transform .3s}.ev.open .dot{background:var(--gold);color:#1a1206;transform:scale(1.15)}.ev.dark.open .dot{background:var(--ember);color:#fff}
 .res.pop{animation:bump .45s}
 @media(max-width:760px){.arena{grid-template-columns:1fr 1fr}.die{grid-column:1/-1;order:-1}.fighter img,.fighter .foe{width:84px;height:84px}}
 </style>
 <section class="band" id="arena"><div class="wrap">
  <h2>A arena</h2>
- <p class="lead">Leve seu herói para um duelo com as regras de combate do livro: iniciativa pela agilidade, ataque com d100 contra a destreza, defesa por evasão ou aparar golpe (só contra quem tem porte igual ou menor), 01 é acerto crítico e 100 é erro crítico. Com 0 de energia vital o herói desmaia; abaixo de −10, morre.</p>
+ <p class="lead">Leve seu herói para um duelo com as regras de combate do livro: iniciativa pela agilidade, ataque com d100 contra a destreza, defesa por evasão ou aparar golpe (só contra quem tem porte igual ou menor), 01 é acerto crítico e 100 é erro crítico. Magias de classe gastam mana e exigem um ataque mágico (força de vontade); magias raciais gastam karma. Com 0 de energia vital o herói desmaia; abaixo de −10, morre.</p>
  <div class="row2" style="max-width:760px">
   <label class="f">Adversário<select id="foeSel"></select></label>
   <label class="f">Arma do herói<select id="wpnSel"><option value="0">Desarmado (dano da raça + bônus de força)</option><option value="1">Lâmina cortante: 10 + bônus de destreza</option><option value="2">Martelo de impacto: 12 + bônus de força</option></select></label>
@@ -291,6 +340,7 @@ label.f select,label.f input{width:100%;color:var(--ink)}
   <div class="fighter" id="fFoe"></div>
  </div>
  <div class="acts" id="acts"></div>
+ <div id="spells"></div>
  <div class="log" id="log" aria-live="polite"></div>
 </div></section>
 
@@ -355,34 +405,40 @@ footer{padding:36px max(5vw,16px);text-align:center;color:var(--mut);font-size:1
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const R=n=>1+Math.floor(Math.random()*n);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 
 /* ---------- CRÔNICAS ---------- */
-const ERAS=[
-['Antes do tempo','A forja do Panteão','Raazak, o Pai de Todos os Deuses, ergue montanhas que tocam as estrelas e cava mares onde dragões dormem. Depois dá vida às raças, mas o mundo se desequilibra em guerras. Para guiá-lo, forja 19 filhos divinos e paga o preço: cada criatura carrega um fragmento do Pai, e sua força se dilui.'],
-['Era dos deuses','A traição de Mahazu','O mais poderoso dos filhos quer governar sozinho e tenta destronar o próprio pai. A guerra nos céus derruba montanhas e afoga cidades. Mahazu é vencido e exilado, e Raazak decreta a lei que vale até hoje: nenhum deus pode interferir diretamente no mundo mortal.',1],
-['Era dos guerreiros','Os Guerreiros Especiais','Sem poder agir, os deuses criam uma força mortal treinada desde o berço, com autoridade para derrubar reis. O norte fica com Zervaz Rofav, um titânico; o sul com Rathar Tiáso, um elfo negro. Os dois se chamam de irmãos.'],
-['Era dos guerreiros','A Grande Guerra','Mahazu sussurra a Zervaz a promessa de domínio absoluto, e o titânico aceita. Os reinos do norte caem. Após seis meses de batalha, Rathar vence o duelo final, mas hesita em matar o irmão. Mahazu resgata seu pupilo; Rathar desaparece, talvez levado por Gorom. Raazak acorrenta o deus caído no submundo e decide não reviver os Guerreiros.',1],
-['Renascimento','As quatro cidades','Das ruínas nascem Aran, Slavatoggia, Musonza e Mitsuli. Aran, sob Dardanos Aran, vira a joia e capital do Ocidente; Slavatoggia domina o sul; anões e gigantes mantêm o norte gelado com mão de ferro.'],
-['Cinco décadas depois','A Revolução no Ocidente','Rebeliões incendeiam três das quatro cidades. Os herdeiros fundadores entregam terras aos revolucionários em troca de paz, e surgem dez novas cidades. O Ocidente passa a ter 13 estados, com Aran ainda como capital.'],
-['Há cem anos','A Segunda Grande Guerra do Ocidente','Khotrus Aran fecha a capital, prende diplomatas e rompe os pactos. Doze cidades se unem contra ele. Aran cai, Khotrus é executado e Slavatoggia é coroada a nova capital, mas o Ocidente inteiro sangra.',1],
-['O presente','Um novo começo','Aldun Nieloc, um elfo negro mago e diplomata, governa Aran e planta em silêncio o sonho de recuperar a coroa do Ocidente. Agora um novo comandante subiu ao trono. Seus discursos lembram os de Khotrus, e o norte e o centro já estão com ele.'],
-['O Oriente','Samurais e ninjas','Komaura cresce como império financeiro, lucrando com cada guerra do Ocidente. Uma guerra de séculos entre os samurais de Komaura e os ninjas empurra os clãs para Nishiko, atrás das montanhas. Até hoje, um ninja encontrado é executado sem julgamento.'],
-['Ano 0 a.r.','O Dia do Renascimento','Sarr, que se dizia deus, quase destrói os estados do Ocidente. Um rinoceronte guerreiro, um titânico bárbaro, um halfling ladino, um humano clérigo e um elfo do norte ninja o derrotam. Em honra a esse dia nasce o Calendário Ashuryano.'],
-['Agora','A grande preocupação','O Panteão está em silêncio. Ninguém sabe quantos deuses ainda são fiéis a Raazak, nem para onde Zervaz foi levado. Só uma coisa é certa: Mahazu quer vingança. E se ele se libertar, Ashurya pode deixar de existir.',1]];
-$('#tl').innerHTML=ERAS.map((e,i)=>`<div class="ev${e[3]?' dark':''}"><span class="dot">${i+1}</span><button aria-expanded="false"><span class="era">${e[0]}</span><h3>${e[1]}</h3><span class="hint">Toque para ler</span></button><div class="txt"><p>${e[2]}</p></div></div>`).join('');
-$$('.ev button').forEach(b=>b.onclick=()=>{const ev=b.parentNode;ev.classList.toggle('open');b.setAttribute('aria-expanded',ev.classList.contains('open'))});
-$('#tl .ev').classList.add('open');
-$('#tlAll').onclick=()=>$$('.ev').forEach(e=>e.classList.add('open'));
+const CH=JSON.parse($('#chData').textContent);let ci=0;
+const chFmt=p=>{const e=esc(p);if(/^>\s*/.test(p))return`<blockquote>${esc(p.replace(/^>\s*/,''))}</blockquote>`;if(/^➢/.test(p))return`<div class="law">${esc(p.replace(/^➢\s*/,''))}</div>`;if(/!{3,}$/.test(p)&&p.length<70)return`<p class="shout">${esc(p.replace(/!+$/,'!'))}</p>`;return`<p>${e}</p>`};
+function chShow(i,scroll){ci=(i+CH.length)%CH.length;const c=CH[ci],words=c.p.join(' ').split(/\s+/).length;
+ let html='',mon=[];const flush=()=>{if(mon.length){html+=`<ul class="mon">${mon.join('')}</ul>`;mon=[]}};
+ c.p.forEach(p=>{if(/^•/.test(p)){const[a,b]=p.replace(/^•\s*/,'').split(' | ');const m=a.match(/^(\S+)\s*\((.+?)\)\s*-\s*(.+)$/);mon.push(m?`<li><b>${esc(m[1])}</b>${esc(m[2])} · ${esc(m[3].replace(' de duração',''))}<br>${esc(b||'')}</li>`:`<li>${esc(a)}</li>`)}else{flush();html+=chFmt(p)}});flush();
+ const pg=$('#page');pg.classList.remove('turn');void pg.offsetWidth;pg.classList.add('turn');
+ pg.innerHTML=`<div class="num">Capítulo 1.${ci+1}${ci===CH.length-1?' · Calendário':''}</div><h3>${esc(c.t)}</h3><div class="meta">${Math.max(1,Math.round(words/200))} min de leitura · ${words} palavras</div><div class="txt">${html}</div>
+ <div class="nav"><button class="btn ghost" id="chPrev" ${ci===0?'disabled':''}>Capítulo anterior</button><button class="btn" id="chNext" ${ci===CH.length-1?'disabled':''}>Próximo capítulo</button></div>`;
+ $$('#chs button').forEach((b,j)=>{b.classList.toggle('on',j===ci);b.setAttribute('aria-current',j===ci?'true':'false')});$('#chs .prog i').style.width=((ci+1)/CH.length*100)+'%';
+ $('#chPrev').onclick=()=>chShow(ci-1,1);$('#chNext').onclick=()=>chShow(ci+1,1);
+ if(scroll)$('#page').scrollIntoView({block:'start'});store.set('ashurya-cap',ci)}
+$('#chs').innerHTML=CH.map((c,i)=>`<button data-c="${i}"><span>${i+1}</span>${esc(c.t)}</button>`).join('')+'<div class="prog" aria-hidden="true"><i></i></div>';
+$$('#chs button').forEach(b=>b.onclick=()=>{chShow(+b.dataset.c,innerWidth<860);b.scrollIntoView({block:'nearest',inline:'nearest'})});
+chShow(Math.min(CH.length-1,Math.max(0,+store.get('ashurya-cap')||0)));
 
 /* ---------- PANTEÃO ---------- */
 const GODS=[['gorom','Gorom','Hamaru','Justiça'],['lerfun','Lerfun','Kamazi','Sabedoria'],['omerael','Omerael','Gekido','Fúria'],['samariel','Samariel','Yokubô','Luxúria e prazer'],['yefeah','Yefeah','Shi','Morte'],['saggiel','Saggiel','Seikatsu','Vida'],['xarthnael','Xarthnael','Zatu','Força'],['dyagraban','Dyagraban','','Trapaças, jogos e assassinos'],['asas','As’as','Shizen','Natureza'],['nazarrarim','Nazarrarim','Mizu','Água'],['chyacolt','Chyacolt','Owashi','Ar'],['drebalam','Drebalam','Hiryú','Fogo'],['tellus','Tellus','Chikiú','Terra'],['shimeril','Shimeril','Heiwa','Paz'],['seknayu','Seknayu','Seknayu','Guerra'],['taaran','Taaran','','Amor'],['dorbaili','Dorbaili','Hikari','Sol'],['suramoni','Suramoni','Haminai','Lua e noite'],['elyndra','Elyndra','','Magia'],['mahazu','Mahazu','Chonan','Submundo']];
 $('#gods').innerHTML=GODS.map((g,i)=>`<button class="god" data-i="${i}" aria-label="${g[1]}, ${g[3]}"><img loading="lazy" src="img/deuses/${g[0]}.jpg" alt=""><span><b>${g[1]}</b><i>${g[3]}${g[2]?' · '+g[2]:''}</i></span></button>`).join('');
-let gi=0;const lbShow=i=>{gi=(i+GODS.length)%GODS.length;$('#lbImg').src=`img/deuses/${GODS[gi][0]}.jpg`;$('#lbImg').alt=`${GODS[gi][1]}, deus ${GODS[gi][3]}`;$('#lb').classList.add('on')};
-$$('.god').forEach(b=>b.onclick=()=>lbShow(+b.dataset.i));
-$('#lbClose').onclick=()=>$('#lb').classList.remove('on');$('#lbPrev').onclick=()=>lbShow(gi-1);$('#lbNext').onclick=()=>lbShow(gi+1);
-$('#lb').onclick=e=>{if(e.target.id==='lb')$('#lb').classList.remove('on')};
-document.addEventListener('keydown',e=>{if(!$('#lb').classList.contains('on'))return;if(e.key==='Escape')$('#lb').classList.remove('on');if(e.key==='ArrowRight')lbShow(gi+1);if(e.key==='ArrowLeft')lbShow(gi-1)});
+$$('#gods .god').forEach(b=>b.dataset.g=GODS[+b.dataset.i][0]);
+const LB={list:[],i:0,img:null,info:null};
+function lbShow(i){const L=LB.list;LB.i=(i+L.length)%L.length;const it=L[LB.i],im=$('#lbImg');im.src=LB.img(it);im.alt=LB.alt(it);
+ const inf=LB.info?LB.info(it):'';$('#lbInfo').hidden=!inf;$('#lbInfo').innerHTML=inf;$('#lbx').classList.toggle('info',!!inf);
+ im.style.animation='none';void im.offsetWidth;im.style.animation='';$('#lb').classList.add('on');$('#lbInfo').scrollTop=0;
+ const u=$('#lbInfo [data-use]');if(u)u.onclick=()=>useInForge(u.dataset.use,u.dataset.id)}
+function lbOpen(list,i,img,alt,info){Object.assign(LB,{list,img,alt,info});lbShow(i);setTimeout(()=>$('#lbClose').focus(),50)}
+const lbHide=()=>$('#lb').classList.remove('on');
+$$('#gods .god').forEach(b=>b.onclick=()=>lbOpen(GODS,+b.dataset.i,g=>`img/deuses/${g[0]}.jpg`,g=>`${g[1]}, deus ${g[3]}`,null));
+$('#lbClose').onclick=lbHide;$('#lbPrev').onclick=()=>lbShow(LB.i-1);$('#lbNext').onclick=()=>lbShow(LB.i+1);
+$('#lb').onclick=e=>{if(e.target.id==='lb')lbHide()};
+document.addEventListener('keydown',e=>{if(!$('#lb').classList.contains('on'))return;if(e.key==='Escape')lbHide();if(e.key==='ArrowRight')lbShow(LB.i+1);if(e.key==='ArrowLeft')lbShow(LB.i-1)});
 
 /* ---------- MAPA ---------- */
 const K=[
@@ -483,6 +539,70 @@ const CLASSES=[
 ['samurai','Samurai','Perito',['Ambidestria física','Código de honra','Katana desde a infância'],{}],
 ['vidente','Vidente','Perito',['Atenção: +10 em percepção'],{per:10}],
 ['xama','Xamã','Místico',['Fala com espíritos de animais','Curandeiro'],{}]];
+/* Magias de nível 1 usadas na arena — valores do livro.
+   k: dmg (dano), heal (cura), shield (absorção), buff (bônus), ctrl (perda de ação), wpn (dano da arma), phys (golpe físico especial)
+   res: defesa do alvo (eva=evasão, fv=força de vontade, con=constituição, per=percepção); x: quantidade; t: rodadas */
+const SP={
+ bola_luz:{n:'Bola de luz',k:'dmg',v:25,res:'eva',d:'Bola de luz lançada sobre o adversário. Dano 25, alcance 10 m.'},
+ curar:{n:'Curar',k:'heal',v:20,d:'Cura 20 de energia vital, a até 4 m.'},
+ vontade_divina:{n:'Vontade divina',k:'buff',stat:'fv',v:10,t:99,d:'+10 de força de vontade (dura o nível do clérigo em horas).'},
+ bola_negra:{n:'Bola de luz negra',k:'dmg',v:30,res:'eva',d:'Fogo negro lançado sobre o inimigo. Dano 30, alcance 10 m.'},
+ causar_ferimento:{n:'Causar ferimento',k:'dmg',v:15,res:'fv',d:'Fere só com o olhar. O alvo resiste com força de vontade. Dano 15.'},
+ aurea_negra:{n:'Áurea negra de proteção',k:'shield',v:30,t:1,d:'Energia negra que absorve 30 de dano por 1 rodada.'},
+ incitar_medo:{n:'Incitar medo',k:'ctrl',res:'fv',lose:1,d:'Medo gélido: o alvo fica paralisado 1 rodada se falhar em força de vontade.'},
+ plantas:{n:'Plantas espinhosas',k:'dmg',v:20,res:'eva',d:'As plantas avançam e atacam. Dano 20, alcance 8 m.'},
+ curar_feridas:{n:'Curar ferimentos',k:'heal',v:'1d20',d:'Cura cortes e escoriações: 1d20 de energia por nível.'},
+ facas:{n:'Arremesso de facas místicas',k:'dmg',v:8,x:'1d4',res:'eva',d:'1d4 facas de energia, 8 de dano cada. Alcance 6 m.'},
+ surpresa:{n:'Ataque surpresa',k:'phys',res:'per',d:'Um golpe que o alvo não vê: ele só evade se passar em percepção.'},
+ bola_energia:{n:'Bola de energia',k:'dmg',v:25,res:'eva',d:'Energia pura lançada contra o oponente. Dano 25, alcance 10 m.'},
+ ataque_sombra:{n:'Ataque da sombra',k:'dmg',v:15,res:'per',d:'A sombra próxima ao inimigo ataca. Ele precisa de percepção para evadir. Dano 15.'},
+ prisao_sombras:{n:'Prisão das sombras',k:'ctrl',res:'per',lose:2,d:'Sombras envolvem o corpo do alvo, que fica imóvel o nível do mago +1 em rodadas.'},
+ rajada_luz:{n:'Rajada de luz',k:'dmg',v:30,res:'eva',d:'Rajada de luz: 30 de dano mais queimaduras. Alcance 8 m.'},
+ arma_luz:{n:'Arma de luz',k:'wpn',v:22,set:1,t:1,d:'Arma de luz na mão: dano 22 + bônus de destreza, pelo nível do mago em rodadas.'},
+ bolha:{n:'Bolha gravitacional',k:'dmg',v:20,res:'con',lose:1,d:'Bolha de impacto: 20 de dano e perda de 1 ação. O alvo resiste com constituição.'},
+ lapso:{n:'Lapso do tempo',k:'dmg',v:18,res:'per',lose:1,d:'A gravidade derruba o alvo: 18 de dano e 1 ação perdida para levantar.'},
+ barreira_grav:{n:'Barreira gravitacional',k:'shield',v:20,t:1,d:'Barreira que absorve 20 de ataques físicos e mágicos.'},
+ rajada_agua:{n:'Rajada de água',k:'dmg',v:25,res:'eva',d:'Jato de água sobre o oponente. Dano 25, alcance 8 m.'},
+ cura_parcial:{n:'Cura parcial',k:'heal',v:10,d:'Cura pequenos ferimentos: 10 de energia vital.'},
+ empurrao:{n:'Empurrão',k:'dmg',v:15,res:'eva',lose:1,d:'Golpe de ar que derruba: 15 de dano e 1 ação perdida.'},
+ lamina_ar:{n:'Lâmina de ar',k:'dmg',v:20,res:'eva',d:'Lâmina de ar que corta o inimigo. Dano 20, alcance 6 m.'},
+ escudo_ar:{n:'Escudo de ar',k:'shield',v:20,t:1,d:'Escudo de ar: absorção 20 por 1 rodada.'},
+ bola_fogo:{n:'Bola de fogo',k:'dmg',v:35,res:'eva',d:'Fogo acumulado nas mãos e lançado. Dano 35, alcance 10 m.'},
+ escudo_fogo:{n:'Escudo de fogo',k:'shield',v:20,t:'1d4',d:'Proteção de fogo: absorção 20 por 1d4 rodadas.'},
+ pedregulhos:{n:'Pedregulhos',k:'dmg',v:18,x:2,res:'eva',d:'Dois pedregulhos, 18 de dano cada. O alvo evade de cada um.'},
+ escama:{n:'Escama de pedra',k:'shield',v:25,t:'1d4',d:'Pele de pedra: absorção 25 por 1d4 rodadas.'},
+ fogo_negro:{n:'Fogo negro',k:'dmg',v:40,res:'eva',d:'Energia do submundo em rajada de fogo negro. Dano 40, alcance 10 m.'},
+ olhar_medo:{n:'Olhar do medo',k:'ctrl',res:'fv',lose:2,d:'O inimigo não consegue atacar por 2 rodadas se falhar em força de vontade.'},
+ luz_gorom:{n:'Luz de Gorom',k:'dmg',v:35,res:'eva',d:'Bola de luz branca das mãos do paladino. Dano 35, alcance 6 m.'},
+ aura_protetiva:{n:'Aura protetiva',k:'shield',v:35,t:1,d:'Energia sobre o corpo: absorção 35 por 1 rodada.'},
+ ajuda_grupal:{n:'Ajuda grupal',k:'buff',stat:'fv',v:10,t:99,d:'+10 em força de vontade durante a batalha.'},
+ espinhos:{n:'Saraivada de espinhos',k:'dmg',v:'1d6x10',res:'eva',d:'Espinhos sólidos de energia: 1d6 × 10 de dano. Alcance 10 m.'},
+ espada_ancestral:{n:'Espada ancestral',k:'wpn',v:20,t:99,d:'Chi envolve a arma: +20 no dano armado (dura 30 minutos).'},
+ forca_ataque:{n:'Força de ataque',k:'buff',stat:'atk',v:10,t:2,d:'+10 no índice de ataque pelo nível do samurai +1 em rodadas.'},
+ imposicao_medo:{n:'Imposição de medo',k:'ctrl',res:'fv',lose:2,d:'O oponente tem medo de atacar por 2 rodadas se falhar em força de vontade.'},
+ paralisia:{n:'Canção da paralisia',k:'ctrl',res:'fv',lose:1,d:'A música paralisa o alvo pelo nível do bardo em rodadas, se ele falhar em força de vontade.'},
+ fogo_espiral:{n:'Fogo espiral',k:'dmg',v:25,res:'eva',d:'Fogo em forma de espiral. Dano 25, alcance 8 m.'},
+ agarrao:{n:'Agarrão da terra',k:'ctrl',res:'eva',lose:2,d:'A terra aprisiona o alvo pelo nível do xamã +1 em rodadas, se ele não evadir.'},
+ energia_protecao:{n:'Energia de proteção',k:'shield',v:30,t:1,d:'Energia que se desdobra contra os golpes: absorção 30 por 1 rodada.'},
+ // raciais (gastam karma, sem rolagem de ataque)
+ baf_eletrica:{n:'Baforada elétrica',k:'dmg',v:25,res:'eva',karma:1,d:'Baforada racial do dragoniano azul. Dano 25.'},
+ baf_gelo:{n:'Baforada de gelo',k:'dmg',v:35,res:'eva',karma:1,d:'Baforada racial do dragoniano branco. Dano 35 e congelamento.'},
+ dardos_gelo:{n:'Dardos de gelo',k:'dmg',v:8,x:3,res:'eva',karma:1,d:'3 dardos de gelo, 8 de dano cada. Uma evasão para cada dardo.'},
+ garras_gelo:{n:'Garras de gelo',k:'wpn',v:15,unarmed:1,t:3,karma:1,d:'Dano desarmado total +15 por 3 rodadas.'},
+ baf_veneno:{n:'Baforada venenosa',k:'dmg',v:25,res:'eva',karma:1,d:'Baforada racial do dragoniano preto. Dano 25 e veneno.'},
+ baf_acida:{n:'Baforada ácida',k:'dmg',v:20,res:'eva',karma:1,d:'Baforada racial do dragoniano verde. Dano 20 e ácido que queima.'},
+ baf_fogo:{n:'Baforada de fogo',k:'dmg',v:40,res:'eva',karma:1,d:'Baforada racial do dragoniano vermelho. Dano 40.'},
+ rajada_eletrica:{n:'Rajada elétrica',k:'dmg',v:20,res:'eva',karma:1,d:'Domínio da eletricidade do elfo do norte. Dano 20, alcance 6 m.'}};
+const CSP={bardo:['paralisia'],clerigo:['bola_luz','curar','vontade_divina'],'clerigo-negro':['bola_negra','causar_ferimento','aurea_negra','incitar_medo'],druida:['plantas','curar_feridas'],ladino:['facas','surpresa'],
+ 'mago-classico':['bola_energia'],'mago-sombras':['ataque_sombra','prisao_sombras'],'mago-sol':['rajada_luz','arma_luz'],'mago-tempo':['bolha','lapso','barreira_grav'],
+ 'mago-agua':['rajada_agua','cura_parcial'],'mago-ar':['lamina_ar','empurrao','escudo_ar'],'mago-fogo':['bola_fogo','escudo_fogo'],'mago-terra':['pedregulhos','escama'],
+ 'mago-areia':['pedregulhos','lamina_ar','escama'],'mago-fumaca':['bola_fogo','lamina_ar','escudo_fogo'],'mago-gelo':['rajada_agua','lamina_ar','escudo_ar'],'mago-lama':['rajada_agua','pedregulhos','escama'],'mago-magma':['bola_fogo','pedregulhos','escama'],'mago-vapor':['bola_fogo','rajada_agua','cura_parcial'],
+ necromante:['fogo_negro','olhar_medo'],paladino:['luz_gorom','aura_protetiva','ajuda_grupal'],ranger:['espinhos'],samurai:['espada_ancestral','forca_ataque','imposicao_medo'],xama:['fogo_espiral','agarrao','energia_protecao']};
+const RSP={'drag-azul':['baf_eletrica'],'drag-branco':['baf_gelo','dardos_gelo','garras_gelo'],'drag-preto':['baf_veneno'],'drag-verde':['baf_acida'],'drag-vermelho':['baf_fogo'],'elfo-norte':['rajada_eletrica']};
+const UNIF={'mago-areia':'terra e ar','mago-fumaca':'fogo e ar','mago-gelo':'água e ar','mago-lama':'água e terra','mago-magma':'fogo e terra','mago-vapor':'fogo e água'};
+const spellsOf=(c,r)=>[...(CSP[c]||[]).map(id=>({id,...SP[id]})),...(RSP[r]||[]).map(id=>({id,...SP[id]}))];
+const spTag=x=>x.karma?`${x.karma} karma`:'mana';
+const spHtml=list=>list.length?`<div class="sp">${list.map(x=>`<div><b>${x.n}</b> · ${spTag(x)}<br>${x.d}</div>`).join('')}</div>`:'<p class="small">Sem magias de combate no nível 1.</p>';
 const ATTR=[['agi','Agilidade','evasão, iniciativa'],['for','Força','dano de impacto'],['des','Destreza','ataque, deslocamento'],['con','Constituição','energia vital, aparar'],['int','Inteligência','mana, línguas'],['per','Percepção','notar o perigo'],['fv','Força de vontade','magia, resistência'],['car','Carisma','persuasão, liderança']];
 const ALIGN=['Bondoso','Rebelde','Justiceiro','Normal','Caótico','Ruim','Maligno','Demoníaco'];
 const grp=c=>c[2].startsWith('Místico')?'Místico':c[2]==='Lutador'||c[2]==='Perito*'?'Lutador':'Perito';
@@ -518,18 +638,18 @@ function renderSheet(){const r=race(),c=cls(),s=stats(),god=GODS.find(g=>g[0]===
  <div class="rolls"><button class="btn ghost" id="reroll">Rolar os dados da ficha</button><a class="btn" href="#arena" id="toArena" style="text-decoration:none;display:inline-flex;align-items:center">Levar à arena</a></div>
  <p class="small" style="margin:10px 0 0">Bônus de raça e classe já somados aos índices. Use a Regra do reajuste do livro (índices pela metade) em combates de nível alto.</p>`;
  $('#reroll').onclick=()=>{H.karma=R(3);H.hg=R(6);H.he=R(4);H.mg=R(4);save();renderSheet()};$('#toArena').onclick=()=>newFight()}
-const sg=n=>n>0?'+'+n:''+n;const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sg=n=>n>0?'+'+n:''+n;
 function det(img,t,sub,list){return`<div class="det"><img src="${img}" alt=""><div><h3 style="margin:0">${t}</h3><div class="small">${sub}</div><ul>${list.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>`}
 function renderStep(){$$('#steps button').forEach(b=>b.classList.toggle('on',+b.dataset.s===step));const P=$('#stepPane');
  if(step===0){const r=race();P.innerHTML=`<div class="row2" style="margin-bottom:14px"><label class="f">Nome do herói<input type="text" id="hNome" maxlength="28" value="${esc(H.nome)}"></label><label class="f">Sexo<select id="hSexo"><option value="H">Homem / macho</option><option value="F">Mulher / fêmea</option></select></label></div>
   <div class="picks">${RACES.map(x=>`<button class="pick${x[0]===H.race?' on':''}" data-r="${x[0]}"><img loading="lazy" src="img/racas/${x[0]}.jpg" alt=""><span>${x[1]}<small>porte ${PN[x[2]]}</small></span></button>`).join('')}</div>
-  ${det(`img/racas/${r[0]}.jpg`,r[1],`Porte ${PN[r[2]]} · dano desarmado ${r[3]}/${r[4]} · deslocamento ${sg(r[5])} · energia vital por nível CON+${r[6]}`,r[8].concat(r[10]?[`Magia racial: ${r[10][0]}, ${r[10][1]} de dano no nível 1 (1 karma)`]:[]))}
+  ${det(`img/racas/${r[0]}.jpg`,r[1],`Porte ${PN[r[2]]} · dano desarmado ${r[3]}/${r[4]} · deslocamento ${sg(r[5])} · energia vital por nível CON+${r[6]}`,r[8].concat((RSP[r[0]]||[]).map(id=>`Magia racial: ${SP[id].n} (1 karma)`)))}
   <div style="margin-top:14px;text-align:right"><button class="btn" data-go="1">Próximo: classe</button></div>`;
   $('#hSexo').value=H.sexo;$('#hNome').oninput=e=>{H.nome=e.target.value;save();renderSheet()};$('#hSexo').onchange=e=>{H.sexo=e.target.value;save();renderSheet()};
   $$('[data-r]').forEach(b=>b.onclick=()=>{H.race=b.dataset.r;save();renderStep();renderSheet()})}
  if(step===1){const c=cls(),list=CLASSES.filter(x=>clsF==='Todos'||grp(x)===clsF);P.innerHTML=`<div class="filters">${['Todos','Místico','Perito','Lutador'].map(f=>`<button class="${f===clsF?'on':''}" data-f="${f}">${f==='Todos'?'Todas':f+'s'}</button>`).join('')}</div>
   <div class="picks">${list.map(x=>`<button class="pick${x[0]===H.cls?' on':''}" data-c="${x[0]}"><img loading="lazy" src="img/classes/${x[0]}.jpg" alt=""><span>${x[1]}<small>${grp(x).toLowerCase()}</small></span></button>`).join('')}</div>
-  ${det(`img/classes/${c[0]}.jpg`,c[1],`Grupo: ${grp(c).toLowerCase()}${c[2]==='Perito*'?' (perito que evolui como lutador, sem mana)':''}`,c[3].concat(c[5]?[`Na arena: ${c[5][0]}, ${c[5][1]} de dano${c[5][2]>1?' ×'+c[5][2]:''}`]:[]))}
+  ${det(`img/classes/${c[0]}.jpg`,c[1],`Grupo: ${grp(c).toLowerCase()}${c[2]==='Perito*'?' (perito que evolui como lutador, sem mana)':''}`,c[3].concat((CSP[c[0]]||[]).map(id=>`Magia: ${SP[id].n}`)))}
   <div style="margin-top:14px;display:flex;justify-content:space-between"><button class="btn ghost" data-go="0">Voltar</button><button class="btn" data-go="2">Próximo: atributos</button></div>`;
   $$('[data-f]').forEach(b=>b.onclick=()=>{clsF=b.dataset.f;renderStep()});$$('[data-c]').forEach(b=>b.onclick=()=>{H.cls=b.dataset.c;save();renderStep();renderSheet()})}
  if(step===2){const left=280-used();P.innerHTML=`<div class="pool"><span class="ui">Pontos restantes</span><strong class="${left<0?'neg':''}" id="left">${left}</strong></div>
@@ -551,13 +671,36 @@ function renderStep(){$$('#steps button').forEach(b=>b.classList.toggle('on',+b.
 $$('#steps button').forEach(b=>b.onclick=()=>{step=+b.dataset.s;renderStep()});
 renderStep();renderSheet();
 
+/* ---------- GALERIAS DE RAÇAS E CLASSES ---------- */
+const GRP_CLS={Místico:'m',Perito:'',Lutador:'l'};let galF='Todos';
+function raceInfo(r){const sp=spellsOf('',r[0]);return`<h3>${r[1]}</h3><div class="sub">Porte ${PN[r[2]]}</div>
+ <div class="kv"><div><b>${r[3]}/${r[4]}</b>dano desarmado (H/F)</div><div><b>${sg(r[5])}</b>deslocamento</div><div><b>CON+${r[6]}</b>energia vital</div></div>
+ <h4>Traços e habilidades</h4><ul>${r[8].map(t=>`<li>${t}</li>`).join('')}</ul>
+ ${sp.length?`<h4>Magias raciais (gastam karma)</h4>${spHtml(sp)}`:''}
+ <div class="rolls" style="margin-top:16px"><button class="btn" data-use="race" data-id="${r[0]}">Usar esta raça na forja</button></div>`}
+function clsInfo(c){const g=grp(c),sp=spellsOf(c[0],'');return`<h3>${c[1]}</h3><div class="sub">${g}${c[2]==='Perito*'?' · perito que evolui como lutador':''}${UNIF[c[0]]?` · caminho unificado de ${UNIF[c[0]]}`:''}</div>
+ <div class="kv"><div><b>${g==='Lutador'?'—':g==='Místico'?'1d4':'1d8'}</b>gasto de mana por magia</div><div><b>${g==='Lutador'?'sem mana':'por INT'}</b>mana</div></div>
+ <h4>Habilidades iniciais</h4><ul>${c[3].map(t=>`<li>${t}</li>`).join('')}</ul>
+ <h4>Magias de nível 1 na arena</h4>${g==='Lutador'?'<p class="small">Lutadores não usam mana: a força deles está no aço.</p>':spHtml(sp)}
+ ${UNIF[c[0]]?'<p class="small" style="margin-top:8px">As magias próprias dos caminhos unificados começam no nível 4. No nível 1, o mago usa as magias dos caminhos de origem.</p>':''}
+ <div class="rolls" style="margin-top:16px"><button class="btn" data-use="cls" data-id="${c[0]}">Usar esta classe na forja</button></div>`}
+function useInForge(kind,id){if(kind==='race')H.race=id;else{H.cls=id;clsF='Todos'}save();step=kind==='race'?0:1;renderStep();renderSheet();lbHide();$('#forja').scrollIntoView({block:'start'})}
+$('#raceGrid').innerHTML=RACES.map((r,i)=>`<button class="god pv" data-i="${i}" aria-label="${r[1]}"><img loading="lazy" src="img/racas/${r[0]}.jpg" alt=""><span><b>${r[1]}</b><i>porte ${PN[r[2]]}${RSP[r[0]]?' · magia racial':''}</i></span></button>`).join('');
+$$('#raceGrid .god').forEach(b=>b.onclick=()=>lbOpen(RACES,+b.dataset.i,r=>`img/racas/${r[0]}.jpg`,r=>r[1],raceInfo));
+function renderCls(){const list=CLASSES.filter(c=>galF==='Todos'||grp(c)===galF);
+ $('#clsFilt').innerHTML=['Todos','Místico','Perito','Lutador'].map(f=>`<button class="${f===galF?'on':''}" data-g="${f}">${f==='Todos'?'Todas ('+CLASSES.length+')':f+'s ('+CLASSES.filter(c=>grp(c)===f).length+')'}</button>`).join('');
+ $('#clsGrid').innerHTML=list.map(c=>`<button class="god pv" data-id="${c[0]}" aria-label="${c[1]}"><span class="grp ${GRP_CLS[grp(c)]}">${grp(c)}</span><img loading="lazy" src="img/classes/${c[0]}.jpg" alt=""><span><b>${c[1]}</b><i>${(CSP[c[0]]||[]).length?(CSP[c[0]].length+(CSP[c[0]].length>1?' magias':' magia')+' no nível 1'):grp(c).toLowerCase()}</i></span></button>`).join('');
+ $$('#clsFilt button').forEach(b=>b.onclick=()=>{galF=b.dataset.g;renderCls()});
+ $$('#clsGrid .god').forEach(b=>b.onclick=()=>lbOpen(list,list.findIndex(c=>c[0]===b.dataset.id),c=>`img/classes/${c[0]}.jpg`,c=>c[1],clsInfo))}
+renderCls();
+
 /* ---------- ARENA ---------- */
-const FOES=[['Lobo selvagem das neves','M',60,45,50,0,12,55,'Lobo'],['Goblin saqueador','P',40,40,55,20,8,60,'Gob'],['Soldado de Aran','M',90,50,35,45,16,40,'Aran'],['Cultista de Mahazu','M',70,40,35,25,10,45,'Seita'],['Eco de Zervaz Rofav','B',220,60,45,55,28,50,'Zervaz']];
+const FOES=[['Lobo selvagem das neves','M',60,45,50,0,12,55,'Lobo',30,50,60],['Goblin saqueador','P',40,40,55,20,8,60,'Gob',25,30,45],['Soldado de Aran','M',90,50,35,45,16,40,'Aran',40,45,40],['Cultista de Mahazu','M',70,40,35,25,10,45,'Seita',55,35,35],['Eco de Zervaz Rofav','B',220,60,45,55,28,50,'Zervaz',60,60,45]];
 $('#foeSel').innerHTML=FOES.map((f,i)=>`<option value="${i}">${f[0]} (energia ${f[2]})</option>`).join('');
 let F=null;
 function newFight(){const s=stats(),r=race(),c=cls(),f=FOES[+$('#foeSel').value];
- F={me:{n:H.nome||'Herói',hp:s.ev,max:s.ev,k:s.karma,km:s.karma,m:s.mana,mm:s.mana,s,img:`img/classes/${c[0]}.jpg`,rm:r[10],cm:c[5],lost:0},
-  foe:{n:f[0],p:f[1],hp:f[2],max:f[2],atk:f[3],eva:f[4],apa:f[5],dmg:f[6],ini:f[7],tag:f[8],lost:0},over:false};
+ F={me:{n:H.nome||'Herói',hp:s.ev,max:s.ev,k:s.karma,km:s.karma,m:s.mana,mm:s.mana,s,img:`img/classes/${c[0]}.jpg`,sp:spellsOf(c[0],r[0]),lost:0,sh:null,buf:{},wpn:null},
+  foe:{n:f[0],p:f[1],hp:f[2],max:f[2],atk:f[3],eva:f[4],apa:f[5],dmg:f[6],ini:f[7],tag:f[8],fv:f[9],con:f[10],per:f[11],lost:0},over:false,panel:false};
  $('#log').innerHTML='';$('#fMe').className='fighter';$('#fFoe').className='fighter';
  const meFirst=s.ini>F.foe.ini||(s.ini===F.foe.ini&&Math.random()<.5);
  log(`Iniciativa: ${F.me.n} ${s.ini} contra ${F.foe.n} ${F.foe.ini}. ${meFirst?F.me.n:F.foe.n} age primeiro.`,'sys');
@@ -568,43 +711,72 @@ function showDie(n,good){const d=$('#d100');clearInterval(dieT);d.className='d10
  if(RM){d.textContent=n;return}let k=0;dieT=setInterval(()=>{d.textContent=++k>7?n:R(100);if(k>7)clearInterval(dieT)},70)}
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function anim(el,c){if(!el)return;el.classList.remove(c);void el.offsetWidth;el.classList.add(c);setTimeout(()=>el.classList.remove(c),700)}
-function fx(toFoe,txt,kind){setTimeout(()=>{const el=toFoe?$('#fFoe'):$('#fMe');if(kind==='hit'||kind==='crit'){anim(el,'hit');if(kind==='crit'||+txt>=25)anim($('#arena'),'quake')}else anim(el,'miss');
- const n=document.createElement('div');n.className='dmg'+(kind==='crit'?' crit':kind==='mis'?' mis':'');n.textContent=txt;n.style.left=(42+Math.random()*16)+'%';el.appendChild(n);setTimeout(()=>n.remove(),1400)},0)}
+function fx(toFoe,txt,kind){setTimeout(()=>{const el=toFoe?$('#fFoe'):$('#fMe');if(kind==='hit'||kind==='crit'){anim(el,'hit');if(kind==='crit'||Math.abs(parseInt(String(txt).replace('−','-')))>=25)anim($('#arena'),'quake')}else if(kind==='heal'||kind==='buf')anim(el,kind==='heal'?'glowH':'glowB');else anim(el,'miss');
+ const n=document.createElement('div');n.className='dmg'+(kind==='crit'?' crit':kind==='mis'?' mis':kind==='heal'?' heal':kind==='buf'?' buf':'');n.textContent=txt;n.style.left=(42+Math.random()*16)+'%';el.appendChild(n);setTimeout(()=>n.remove(),1400)},0)}
 function burst(){if(RM)return;const r=$('#fFoe').getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/3;for(let i=0;i<46;i++){const p=document.createElement('i');p.className='burst';const a=Math.random()*6.28,v=60+Math.random()*170;p.style.cssText=`left:${cx}px;top:${cy}px;background:${['#e0ad4c','#f6d68c','#fff','#d2432f'][i%4]};--x:${Math.cos(a)*v}px;--y:${Math.sin(a)*v-60}px`;document.body.appendChild(p);setTimeout(()=>p.remove(),1300)}}
 function bar(v,m,k){return`<div class="hp${k?' k':''}"><i style="width:${Math.max(0,Math.min(100,v/m*100))}%"></i></div>`}
 function draw(){if(!F){$('#fMe').innerHTML=`<p>Forje um herói e toque em Começar duelo.</p>`;$('#fFoe').innerHTML='';$('#acts').innerHTML='<button class="btn" id="go">Começar duelo</button>';$('#go').onclick=newFight;return}
  const m=F.me,f=F.foe;
  $('#fMe').innerHTML=`<img src="${m.img}" alt=""><h3>${esc(m.n)}</h3>${bar(m.hp,m.max)}<div class="nums">Energia ${m.hp}/${m.max}${m.km?` · karma ${m.k}`:''}${m.mm?` · mana ${m.m}`:''}</div><div class="nums">Ataque ${m.s.atk} · evasão ${m.s.eva} · aparar ${m.s.apa}</div>`;
  $('#fFoe').innerHTML=`<div class="foe"><svg width="70" height="70" viewBox="0 0 70 70" aria-hidden="true"><path d="M35 6c13 0 24 10 24 25 0 9-4 15-9 19v10H20V50c-5-4-9-10-9-19C11 16 22 6 35 6z" fill="#2b0f0b" stroke="#d2432f" stroke-width="2"/><circle cx="26" cy="32" r="5" fill="#ff5a3c"/><circle cx="44" cy="32" r="5" fill="#ff5a3c"/><path d="M27 50h16" stroke="#d2432f" stroke-width="3"/></svg></div><h3>${f.n}</h3>${bar(f.hp,f.max)}<div class="nums">Energia ${f.hp}/${f.max} · porte ${PN[f.p]}</div><div class="nums">Ataque ${f.atk} · evasão ${f.eva} · aparar ${f.apa}</div>`;
- const busy=F.over||F.wait;
- $('#acts').innerHTML=F.over?`<button class="btn" id="go">Novo duelo</button>`:`<button class="btn" id="aAtk" ${busy?'disabled':''}>Atacar (${wpnName()})</button>${m.rm?`<button class="btn ghost" id="aRm" ${busy||m.k<1?'disabled':''}>${m.rm[0]} · 1 karma</button>`:''}${m.cm?`<button class="btn ghost" id="aCm" ${busy||m.m<1?'disabled':''}>${m.cm[0]} · mana ${m.s.gasto}</button>`:''}<button class="btn ghost" id="aRun" ${busy?'disabled':''}>Fugir</button>`;
- if(F.over)$('#go').onclick=newFight;else{$('#aAtk')&&($('#aAtk').onclick=()=>meAct('atk'));$('#aRm')&&($('#aRm').onclick=()=>meAct('rm'));$('#aCm')&&($('#aCm').onclick=()=>meAct('cm'));$('#aRun').onclick=()=>meAct('run')}}
+ const busy=F.over||F.wait,sp=m.sp;
+ const fx2=[m.sh?`escudo ${m.sh.v}`:'',m.buf.atk?`ataque +${m.buf.atk.v}`:'',m.buf.fv?`FV +${m.buf.fv.v}`:'',m.wpn?`arma +${m.wpn.v}`:''].filter(Boolean);
+ if(fx2.length)$('#fMe').insertAdjacentHTML('beforeend',`<div class="efx">${fx2.map(e=>`<span>${e}</span>`).join('')}</div>`);
+ if(f.lost)$('#fFoe').insertAdjacentHTML('beforeend',`<div class="efx"><span class="bad">perde ${f.lost} ${f.lost>1?'ações':'ação'}</span></div>`);
+ const can=x=>!busy&&(x.karma?m.k>=x.karma:m.m>0);
+ $('#acts').innerHTML=F.over?`<button class="btn" id="go">Novo duelo</button>`:`<button class="btn" id="aAtk" ${busy?'disabled':''}>Atacar (${wpnName()})</button>${sp.length?`<button class="btn ghost${F.panel?' on':''}" id="aMag" aria-expanded="${F.panel}" ${busy?'disabled':''}>Magias (${sp.length})</button>`:''}<button class="btn ghost" id="aRun" ${busy?'disabled':''}>Fugir</button>`;
+ $('#spells').innerHTML=F.over||!F.panel||!sp.length?'':`<div class="spg">${sp.map((x,i)=>`<button class="spb${x.karma?' kar':''}" data-s="${i}" ${can(x)?'':'disabled'}><b>${x.n}</b><i>${x.karma?x.karma+' karma':'mana '+m.s.gasto}${x.v&&x.k==='dmg'?` · dano ${x.v}${x.x?' ×'+x.x:''}`:''}</i><small>${x.d}</small></button>`).join('')}</div>${m.mm===0&&sp.some(x=>!x.karma)?'<p class="small">Sem mana: as magias de classe pedem inteligência acima de 25 na forja.</p>':''}`;
+ if(!sp.length&&!F.over)$('#spells').innerHTML=`<p class="small">${esc(cls()[1])} ${race()[1].toLowerCase()} não tem magias de combate no nível 1.</p>`;
+ if(F.over)$('#go').onclick=newFight;else{$('#aAtk').onclick=()=>meAct('atk');$('#aMag')&&($('#aMag').onclick=()=>{F.panel=!F.panel;draw()});$$('#spells .spb').forEach(b=>b.onclick=()=>meAct('sp',+b.dataset.s));$('#aRun').onclick=()=>meAct('run')}}
 const wpnName=()=>['desarmado','lâmina','martelo'][+$('#wpnSel').value];
-function meDmg(){const s=F.me.s,w=+$('#wpnSel').value;return w===0?s.desarm:w===1?10+s.db+(race()[9].colosso?8:0):12+s.fb+(race()[9].colosso?8:0)}
-function resolve(attName,atkV,def,dmg,canParry,toFoe,tag){
+function meDmg(){const s=F.me.s,w=+$('#wpnSel').value,W=F.me.wpn;let d=w===0?s.desarm:w===1?10+s.db+(race()[9].colosso?8:0):12+s.fb+(race()[9].colosso?8:0);
+ if(W){if(W.set)d=W.v+s.db;else if(W.unarmed){if(w===0)d+=W.v}else if(w!==0)d+=W.v}return d}
+const rollV=v=>typeof v==='number'?v:/^1d(\d+)x(\d+)$/.test(v)?R(+RegExp.$1)*+RegExp.$2:/^1d(\d+)$/.test(v)?R(+RegExp.$1):+v||0;
+const RESN={eva:'evasão',fv:'força de vontade',con:'constituição',per:'percepção'};
+function castSpell(x){const m=F.me,f=F.foe,s=m.s,mag=s.mag+(m.buf.fv?m.buf.fv.v:0);
+ if(x.karma){m.k-=x.karma;log(`${m.n} usa ${x.n} (magia racial, ${x.karma} karma, sem rolagem de ataque).`,'me')}
+ else{const g=R(+s.gasto.slice(2)),pay=Math.min(g,m.m);m.m-=pay;log(`${m.n} gasta ${pay} de mana (${s.gasto} = ${g}) em ${x.n}.`,'me')}
+ if(x.k==='heal'){const h=Math.min(m.max-m.hp,rollV(x.v));m.hp+=h;log(`${x.n}: ${m.n} recupera ${h} de energia vital.`,'me');fx(false,'+'+h,'heal');return}
+ if(x.k==='shield'){const t=rollV(x.t);m.sh={v:x.v,t};log(`${x.n}: absorção ${x.v} por ${t} ${t>1?'rodadas':'rodada'}.`,'me');fx(false,'Escudo '+x.v,'buf');return}
+ if(x.k==='buff'){m.buf[x.stat]={v:x.v,t:x.t};log(`${x.n}: +${x.v} em ${x.stat==='atk'?'ataque':'força de vontade'}${x.t<99?` por ${x.t} rodadas`:''}.`,'me');fx(false,`+${x.v} ${x.stat==='atk'?'ataque':'FV'}`,'buf');return}
+ if(x.k==='wpn'){m.wpn={v:x.v,t:x.t,set:x.set,unarmed:x.unarmed};log(`${x.n}: ${x.set?`a arma passa a causar ${x.v} + bônus de destreza`:x.unarmed?`+${x.v} no dano desarmado`:`+${x.v} no dano armado`}${x.t<99?` por ${x.t} ${x.t>1?'rodadas':'rodada'}`:''}.${!x.unarmed&&!x.set&&+$('#wpnSel').value===0?' Escolha uma arma para aproveitar o bônus.':''}`,'me');fx(false,x.set?'Arma de luz':'Arma +'+x.v,'buf');return}
+ if(x.k==='phys'){resolve(m.n,s.atk+(m.buf.atk?m.buf.atk.v:0),{eva:f[x.res],apa:0},meDmg(),false,true,'me',RESN[x.res]);return}
+ // dano ou controle
+ if(!x.karma){const a=R(100);showDie(a,`ataque mágico: ${a} contra ${mag}`);
+  if(a===100||a>mag){log(`${m.n} rola ${a} contra ${mag} no ataque mágico e a magia se dissipa.`,'me');fx(true,'Falhou','mis');return}}
+ const n=x.x?rollV(x.x):1;if(n>1)log(`${n} projéteis.`,'me');let tot=0,hits=0;
+ for(let i=0;i<n;i++){const dv=f[x.res],d=R(100);showDie(d,`${RESN[x.res]} do alvo: ${d} contra ${dv}`);
+  if(d!==100&&d<=dv){log(`${f.n} ${x.res==='eva'?'evade':'resiste'} com ${d} contra ${dv}.`,'me');continue}
+  hits++;if(x.k==='dmg'){const dm=rollV(x.v)*(d===100?2:1);tot+=dm}}
+ if(!hits){fx(true,x.res==='eva'?'Evadiu!':'Resistiu!','mis');return}
+ if(tot){f.hp-=tot;log(`${x.n} atinge: ${tot} de dano${hits>1?` (${hits} acertos)`:''}.`,'me');fx(true,'−'+tot,'crit')}
+ if(x.lose){f.lost+=x.lose;log(`${f.n} ${x.k==='ctrl'?'fica preso pelo efeito e ':''}perde ${x.lose} ${x.lose>1?'ações':'ação'}.`,'me');if(!tot)fx(true,x.lose>1?'Preso!':'Atordoado!','hit')}}
+function tickMe(){const m=F.me;for(const k in m.buf){if(m.buf[k].t<99&&--m.buf[k].t<=0){delete m.buf[k]}}if(m.wpn&&m.wpn.t<99&&--m.wpn.t<=0)m.wpn=null}
+function resolve(attName,atkV,def,dmg,canParry,toFoe,tag,defName){
  const a=R(100);showDie(a,`${attName}: ${a} contra ${atkV}`);anim(toFoe?$('#fMe'):$('#fFoe'),toFoe?'lunge-r':'lunge-l');
  if(a===100){log(`${attName} rola 100: erro crítico! O golpe sai completamente errado.`,tag);fx(toFoe,'Erro crítico!','mis');return}
  if(a>atkV){log(`${attName} rola ${a} contra ${atkV} e erra.`,tag);fx(toFoe,'Errou','mis');return}
- const crit=a===1;let dv=Math.max(def.eva,canParry?def.apa:0);const how=canParry&&def.apa>def.eva?'aparar':'evadir';if(crit)dv=Math.floor(dv/2);
+ const crit=a===1;let dv=Math.max(def.eva,canParry?def.apa:0);const how=defName?`perceber o golpe (${defName})`:canParry&&def.apa>def.eva?'aparar':'evadir';if(crit)dv=Math.floor(dv/2);
  const d=R(100);let tot=Math.max(0,dmg);
  if(d!==100&&d<=dv){log(`${attName} acerta com ${a}${crit?' (crítico!)':''}, mas o alvo consegue ${how} com ${d} contra ${dv}.`,tag);fx(toFoe,how==='aparar'?'Aparou!':'Evadiu!','mis');return}
  if(crit)tot*=2;if(d===100)tot*=2;
- const tgt=toFoe?F.foe:F.me,abs=toFoe?0:(F.me.s.abs||0);const fin=Math.max(0,tot-abs);tgt.hp-=fin;if(crit)tgt.lost=1;fx(toFoe,'−'+fin,crit||d===100?'crit':'hit');
+ const tgt=toFoe?F.foe:F.me,abs=toFoe?0:(F.me.s.abs||0)+(F.me.sh?F.me.sh.v:0);const fin=Math.max(0,tot-abs);tgt.hp-=fin;if(crit)tgt.lost=1;fx(toFoe,'−'+fin,crit||d===100?'crit':'hit');
  log(`${attName} acerta com ${a}${crit?' (crítico: dano dobrado e o alvo perde a próxima ação)':''}. Defesa ${d} contra ${dv}${d===100?' (erro crítico na defesa: dano dobrado)':''}. ${fin} de dano${abs?` (absorção ${abs})`:''}.`,tag)}
 function check(){const m=F.me,f=F.foe;
  if(f.hp<=0){F.over=true;log(f.hp<-10?`${f.n} cai e não se levanta mais. Vitória!`:`${f.n} desmaia. Vitória!`,'sys');draw();setTimeout(()=>{$('#fFoe').classList.add('dead');$('#fMe').classList.add('win');burst()},500);return true}
  if(m.hp<=0){F.over=true;log(m.hp<-10?`${m.n} morre na arena. Os deuses observam em silêncio.`:`${m.n} desmaia. Derrota, mas ainda com vida.`,'sys');draw();setTimeout(()=>{$('#fMe').classList.add('dead');$('#fFoe').classList.add('win')},500);return true}return false}
-function meAct(t){if(!F||F.over||F.wait)return;const m=F.me,s=m.s,parryFoe=PR[s.porte]>=PR[F.foe.p];
+function meAct(t,si){if(!F||F.over||F.wait)return;const m=F.me,s=m.s;let castNow=null;
  if(t==='run'){const r=R(100);showDie(r,`fuga: ${r} contra ${s.eva}`);if(r<=s.eva&&r!==100){log(`${m.n} foge da arena com ${r}.`,'me');F.over=true;draw();return}log(`${m.n} tenta fugir com ${r} e falha.`,'me')}
- if(t==='atk')resolve(m.n,s.atk,F.foe,meDmg(),PR[F.foe.p]>=PR[s.porte],true,'me');
- if(t==='rm'){m.k--;log(`${m.n} usa ${m.rm[0]} (magia racial, sem rolagem de ataque).`,'me');const d=R(100);showDie(d,`evasão do alvo: ${d} contra ${F.foe.eva}`);if(d!==100&&d<=F.foe.eva){log(`${F.foe.n} evade com ${d}.`,'me');fx(true,'Evadiu!','mis')}else{const dm=m.rm[1]*(d===100?2:1);F.foe.hp-=dm;log(`A magia atinge: ${dm} de dano.`,'me');fx(true,'−'+dm,'crit')}}
- if(t==='cm'){const g=R(+s.gasto.slice(2));m.m=Math.max(0,m.m-g);log(`${m.n} gasta ${g} de mana em ${m.cm[0]}.`,'me');for(let i=0;i<m.cm[2];i++)resolve(m.n,s.mag,{eva:F.foe.eva,apa:0},m.cm[1],false,true,'me')}
+ if(t==='atk')resolve(m.n,s.atk+(m.buf.atk?m.buf.atk.v:0),F.foe,meDmg(),PR[F.foe.p]>=PR[s.porte],true,'me');
+ if(t==='sp'){const x=m.sp[si];if(!x)return;castNow=x.k;castSpell(x)}
+ if(castNow!=='buff'&&castNow!=='wpn')tickMe();
  draw();if(check())return;
- if(F.foe.lost){F.foe.lost=0;log(`${F.foe.n} ainda está atordoado e perde a ação.`,'sys');return}
+ if(F.foe.lost){F.foe.lost--;log(`${F.foe.n} não consegue agir nesta rodada.`,'sys');draw();return}
  F.wait=true;draw();setTimeout(foeTurn,900)}
-function foeTurn(){if(!F||F.over)return;F.wait=false;const f=F.foe,s=F.me.s;
- if(f.tag==='Seita'&&Math.random()<.4){log(`${f.n} invoca a chama do submundo.`,'them');const d=R(100);showDie(d,`resistir à magia: ${d} contra ${s.res}`);if(d!==100&&d<=s.res){log(`${F.me.n} resiste com ${d}.`,'them');fx(false,'Resistiu!','mis')}else{F.me.hp-=25;log(`A chama queima: 25 de dano.`,'them');fx(false,'−25','crit')}}
+function foeTurn(){if(!F||F.over)return;F.wait=false;const f=F.foe,s=F.me.s,res=s.res+(F.me.buf.fv?F.me.buf.fv.v:0);
+ if(f.tag==='Seita'&&Math.random()<.4){log(`${f.n} invoca a chama do submundo.`,'them');const d=R(100);showDie(d,`resistir à magia: ${d} contra ${res}`);if(d!==100&&d<=res){log(`${F.me.n} resiste com ${d}.`,'them');fx(false,'Resistiu!','mis')}else{const sh=F.me.sh?F.me.sh.v:0,dm=Math.max(0,25-sh);F.me.hp-=dm;log(`A chama queima: ${dm} de dano${sh?` (escudo ${sh})`:''}.`,'them');fx(false,'−'+dm,'crit')}}
  else resolve(f.n,f.atk,{eva:s.eva,apa:s.apa},f.dmg,PR[s.porte]>=PR[f.p],false,'them');
+ if(F.me.sh&&--F.me.sh.t<=0){F.me.sh=null;log('O escudo mágico se desfaz.','sys')}
  draw();if(check())return;
  if(F.me.lost){F.me.lost=0;log(`${F.me.n} está atordoado e perde a ação.`,'sys');F.wait=true;draw();setTimeout(foeTurn,900)}}
 draw();
@@ -626,15 +798,16 @@ $('#xp').oninput=xp;xp();
 
 /* ---------- ANIMAÇÕES ---------- */
 ['#dres','#tres','#cres','#xres'].forEach(id=>{const el=$(id);new MutationObserver(()=>{el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop')}).observe(el,{childList:true,characterData:true,subtree:true})});
-const rvSel=[['section h2',0],['section .lead',.1],['.raazak',0],['.ev',.06],['.god',.04],['.tools>.pane',.08],['.arena>*',.12],['.forge>*',.1],['.kcard',0],['.klist',.1]];
-rvSel.forEach(([s,st])=>{const groups=new Map();$$(s).forEach(el=>{const p=el.parentNode,i=groups.get(p)||0;groups.set(p,i+1);el.classList.add('rv');if(s==='.god'||s==='.arena>*')el.classList.add('zoom');el.style.setProperty('--d',Math.min(i*st,.9)+'s')})});
+const rvSel=[['section h2',0],['section .lead',.1],['.raazak',0],['.book>*',.12],['#gods .god',.04],['#raceGrid .god',.03],['.tools>.pane',.08],['.arena>*',.12],['.forge>*',.1],['.kcard',0],['.klist',.1]];
+rvSel.forEach(([s,st])=>{const groups=new Map();$$(s).forEach(el=>{const p=el.parentNode,i=groups.get(p)||0;groups.set(p,i+1);el.classList.add('rv');if(s.includes('.god')||s==='.arena>*')el.classList.add('zoom');el.style.setProperty('--d',Math.min(i*st,.9)+'s')})});
 const ioR=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ioR.unobserve(e.target)}}),{threshold:.12});
 $$('.rv').forEach(el=>ioR.observe(el));
 const ioM=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ioM.unobserve(e.target)}}),{threshold:.3});ioM.observe($('#map'));
 setTimeout(()=>$$('.rv').forEach(el=>{const r=el.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)el.classList.add('in')}),50);
 if(!RM){
  $$('[data-count]').forEach(el=>{const t=+el.dataset.count,t0=performance.now()+700;const step=now=>{const p=Math.min(1,Math.max(0,(now-t0)/1200));el.textContent=Math.round(t*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step)};el.textContent='0';requestAnimationFrame(step)});
- $$('.god').forEach(g=>{g.addEventListener('pointermove',e=>{const r=g.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;g.style.transform=`perspective(700px) rotateY(${(x-.5)*14}deg) rotateX(${(.5-y)*14}deg) translateY(-4px)`;g.style.setProperty('--mx',x*100+'%');g.style.setProperty('--my',y*100+'%')});g.addEventListener('pointerleave',()=>g.style.transform='')});
+ document.addEventListener('pointermove',e=>{const g=e.target.closest&&e.target.closest('.god');if(!g)return;const r=g.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;g.style.transform=`perspective(700px) rotateY(${(x-.5)*14}deg) rotateX(${(.5-y)*14}deg) translateY(-4px)`;g.style.setProperty('--mx',x*100+'%');g.style.setProperty('--my',y*100+'%')});
+ document.addEventListener('pointerout',e=>{const g=e.target.closest&&e.target.closest('.god');if(g&&!g.contains(e.relatedTarget))g.style.transform=''});
  const cv=$('#embers'),cx=cv.getContext('2d');let W=0,Hh=0,P=[];
  const size=()=>{const r=cv.getBoundingClientRect(),dp=Math.min(2,devicePixelRatio||1);W=r.width;Hh=r.height;cv.width=W*dp;cv.height=Hh*dp;cx.setTransform(dp,0,0,dp,0,0)};
  const ro=new ResizeObserver(size);ro.observe(cv);size();
