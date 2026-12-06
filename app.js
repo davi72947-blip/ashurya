@@ -41,12 +41,10 @@ function card({nm,img,ty,tx,gem,gemR,cls='',data='',dark=false,label}){return`<b
 /* ---------- hero: faíscas, ilhas, contadores ---------- */
 function hexIsle(x,y,s,top,side,shade,extra=''){const h=s*.58,pts=[[x,y-h],[x+s,y-h/2],[x+s,y+h/2],[x,y+h],[x-s,y+h/2],[x-s,y-h/2]].map(p=>p.join(',')).join(' ');const d=s*.55;
  return`<g class="hx"><polygon points="${x-s},${y-h/2+h} ${x},${y+h} ${x},${y+h+d} ${x-s},${y+h/2+d}" fill="${shade}"/><polygon points="${x},${y+h} ${x+s},${y+h/2} ${x+s},${y+h/2+d} ${x},${y+h+d}" fill="${side}"/><polygon points="${pts}" fill="${top}" stroke="rgba(255,255,255,.25)"/>${extra}</g>`}
-$('#islesSvg').innerHTML=`<defs><radialGradient id="gw" cx=".5" cy=".4"><stop offset="0" stop-color="#7fe3e0"/><stop offset="1" stop-color="#1a6e75"/></radialGradient><radialGradient id="gg" cx=".5" cy=".4"><stop offset="0" stop-color="#8fbf5a"/><stop offset="1" stop-color="#3d6b2a"/></radialGradient><radialGradient id="gr" cx=".5" cy=".4"><stop offset="0" stop-color="#d99a6a"/><stop offset="1" stop-color="#7a3b1e"/></radialGradient></defs>`+
- [[80,170,50,'url(#gg)'],[190,190,42,'url(#gw)'],[300,160,56,'url(#gr)'],[1130,175,52,'url(#gw)'],[1250,150,46,'url(#gg)'],[1360,185,58,'url(#gr)'],[1010,195,40,'url(#gg)'],[420,198,38,'url(#gw)']].map(([x,y,s,t])=>hexIsle(x,y,s,t,'#2a1a10','#1a0f08',t==='url(#gr)'?`<path d="M${x-12},${y-6} l8,-26 l8,26z" fill="#e2552f" opacity=".9"/>`:t==='url(#gg)'?`<circle cx="${x-10}" cy="${y-8}" r="9" fill="#2f5a22"/><circle cx="${x+8}" cy="${y-4}" r="7" fill="#3d6b2a"/>`:'')).join('');
 {const cv=$('#sparks'),cx=cv.getContext('2d');let W=0,H=0,P=[];const size=()=>{const r=cv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0)};
- new ResizeObserver(size).observe(cv);size();const mk=y=>({x:Math.random()*W,y:y??H+10,r:.6+Math.random()*2.4,vy:.15+Math.random()*.6,w:Math.random()*6.3,t:Math.random()<.65?'127,227,224':'255,190,120',a:.25+Math.random()*.6});
- for(let i=0;i<110;i++)P.push(mk(Math.random()*H));let vis=true;new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(cv);
- const tick=()=>{if(vis&&!RM){cx.clearRect(0,0,W,H);for(const p of P){p.y-=p.vy;p.w+=.02;p.x+=Math.sin(p.w)*.4;const tw=.6+.4*Math.sin(p.w*3);cx.beginPath();cx.fillStyle=`rgba(${p.t},${p.a*tw})`;cx.shadowColor=`rgba(${p.t},1)`;cx.shadowBlur=10;cx.arc(p.x,p.y,p.r,0,6.3);cx.fill();if(p.y<-10)Object.assign(p,mk())}}requestAnimationFrame(tick)};tick()}
+ new ResizeObserver(size).observe(cv);size();const SRC=[[.115,.25],[.885,.25],[.05,.86],[.955,.88]];const mk=()=>{const q=SRC[Math.floor(Math.random()*SRC.length)];return{x:W*q[0]+(Math.random()-.5)*20,y:H*q[1],r:.5+Math.random()*1.8,vy:.4+Math.random()*1.1,w:Math.random()*6.3,t:Math.random()<.7?'255,170,70':'255,230,150',a:.4+Math.random()*.5,life:1}};
+ for(let i=0;i<70;i++){const q=mk();q.life=Math.random();q.y-=Math.random()*H*.2;P.push(q)}let vis=true;new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(cv);
+ const tick=()=>{if(vis&&!RM){cx.clearRect(0,0,W,H);for(const p of P){p.y-=p.vy;p.w+=.05;p.x+=Math.sin(p.w)*.5;p.life-=.006;const tw=.6+.4*Math.sin(p.w*3);cx.beginPath();cx.fillStyle=`rgba(${p.t},${Math.max(0,p.a*tw*p.life)})`;cx.shadowColor=`rgba(${p.t},1)`;cx.shadowBlur=8;cx.arc(p.x,p.y,p.r,0,6.3);cx.fill();if(p.life<=0||p.y<-10)Object.assign(p,mk())}}requestAnimationFrame(tick)};tick()}
 if(!RM)$$('[data-n]').forEach(el=>{const t=+el.dataset.n,t0=performance.now()+900;const st=n=>{const p=Math.min(1,Math.max(0,(n-t0)/1400));el.textContent=Math.round(t*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(st)};el.textContent='0';requestAnimationFrame(st)});
 
 /* ---------- livro 3D ---------- */
@@ -56,17 +54,23 @@ const BOOK_LEAVES=[
  {f:'img/classes/mago-fogo.jpg',fc:'Mago elemental do fogo',b:'img/racas/titanico.jpg',bc:'Titânico'},
  {f:'img/deuses/elyndra.jpg',fc:'Elyndra, deusa da magia',b:null}];
 const pageHtml=(v,cap)=>typeof v==='function'?v():v?`<div class="art" style="background-image:url('${v}')"></div><div class="cap">${esc(cap)}</div>`:'<h4>Fim da prévia</h4><p>O livro inteiro está no compêndio, logo abaixo.</p><p><a href="#compendio" data-open="1" style="color:#5a3410;font-weight:700">Abrir o compêndio</a></p>';
-$('#livro').innerHTML=`<div class="bhint">Arraste para girar · toque para abrir</div><div class="bshadow"></div><div class="bk idle" id="bk">
- ${BOOK_LEAVES.map((l,i)=>`<div class="leaf" style="transform:translateZ(calc(var(--d)/2 - ${2+i*2}px))" data-i="${i}"><div class="f">${pageHtml(l.f,l.fc)}</div><div class="b">${pageHtml(l.b,l.bc)}</div></div>`).join('')}
- <div class="front"><div class="fc"></div><div class="bc"></div></div><div class="back"><span>ASHURYA</span></div><div class="spine"><b>ASHURYA · O CONFRONTO</b></div><div class="pages"></div><div class="ptop"></div><div class="pbot"></div></div>
+const CROWN='<svg viewBox="0 0 64 52" aria-hidden="true"><path d="M4 44 L8 12 L20 28 L32 4 L44 28 L56 12 L60 44 Z" fill="#e9c27a" stroke="#6d4612" stroke-width="2"/><rect x="4" y="42" width="56" height="8" rx="2" fill="#c99a4a"/><circle cx="32" cy="30" r="4" fill="#9fe6ff"/><circle cx="18" cy="35" r="3" fill="#9fe6ff"/><circle cx="46" cy="35" r="3" fill="#9fe6ff"/></svg>';
+$('#livro').innerHTML=`<div class="bhint">Arraste para girar · toque para abrir</div><div class="bshadow"></div><div class="bkw"><div class="fl"><div class="bk" id="bk">
+ ${BOOK_LEAVES.map((l,i)=>`<div class="leaf" data-i="${i}" style="transform:translateZ(calc(var(--d)/2 - ${3+i*3}px))"><div class="f">${pageHtml(l.f,l.fc)}</div><div class="b">${pageHtml(l.b,l.bc)}</div></div>`).join('')}
+ <div class="face back">${CROWN}<b>ASHURYA</b></div><div class="face spine"><b>ASHURYA · O CONFRONTO</b></div><div class="face pages"></div><div class="face ptop"></div><div class="face pbot"></div>
+ <div class="front"><div class="fc"></div><div class="fi"><i></i></div></div></div></div></div>
  <div class="bctl"><button id="bOpen">Abrir o livro</button><button id="bFlip">Folhear</button><button id="bBack">Voltar página</button></div>`;
-{const bk=$('#bk'),st=$('#livro');let rx=10,ry=-30,open=false,leaf=0,drag=null,moved=0;
+{const bk=$('#bk'),st=$('#livro');let rx=12,ry=-28,open=false,leaf=0,drag=null,moved=0;
+ const L=()=>$$('#bk .leaf'),base=i=>`translateZ(calc(var(--d)/2 - ${3+i*3}px))`;
  const apply=()=>{bk.style.setProperty('--rx',rx+'deg');bk.style.setProperty('--ry',ry+'deg')};apply();
- const setOpen=o=>{open=o;bk.classList.toggle('open',o);$('#bOpen').textContent=o?'Fechar o livro':'Abrir o livro';if(o){ry=-4;rx=14}else{ry=-30;rx=10;leaf=0;$$('#bk .leaf').forEach(l=>l.classList.remove('turned'))}apply()};
- const flip=d=>{if(!open){setOpen(true);return}const L=$$('#bk .leaf');if(d>0&&leaf<L.length){L[leaf].classList.add('turned');L[leaf].style.transform=`translateZ(calc(var(--d)/2 - ${2+leaf*2}px)) rotateY(${-168+leaf*1.5}deg)`;leaf++}else if(d<0&&leaf>0){leaf--;L[leaf].classList.remove('turned');L[leaf].style.transform=`translateZ(calc(var(--d)/2 - ${2+leaf*2}px))`}};
+ const setOpen=o=>{open=o;bk.classList.toggle('open',o);st.classList.toggle('isopen',o);$('#bOpen').textContent=o?'Fechar o livro':'Abrir o livro';
+  if(o){ry=0;rx=18}else{ry=-28;rx=12;leaf=0;L().forEach((l,i)=>l.style.transform=base(i))}apply()};
+ const flip=d=>{if(!open){setOpen(true);return}const ls=L();
+  if(d>0&&leaf<ls.length){ls[leaf].style.transform=`translateZ(calc(var(--d)/2 + ${2+leaf*2}px)) rotateY(${-170+leaf*2}deg)`;leaf++}
+  else if(d<0&&leaf>0){leaf--;ls[leaf].style.transform=base(leaf)}};
  $('#bOpen').onclick=e=>{e.stopPropagation();setOpen(!open)};$('#bFlip').onclick=e=>{e.stopPropagation();flip(1)};$('#bBack').onclick=e=>{e.stopPropagation();flip(-1)};
  st.addEventListener('pointerdown',e=>{if(e.target.closest('button,a'))return;drag={x:e.clientX,y:e.clientY,rx,ry};moved=0;st.classList.add('drag');bk.style.transition='none';st.setPointerCapture(e.pointerId)});
- st.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;moved=Math.max(moved,Math.abs(dx)+Math.abs(dy));ry=drag.ry+dx*.45;rx=Math.max(-25,Math.min(40,drag.rx-dy*.3));apply()});
+ st.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;moved=Math.max(moved,Math.abs(dx)+Math.abs(dy));ry=drag.ry+dx*.5;rx=Math.max(-30,Math.min(45,drag.rx-dy*.3));apply()});
  const end=e=>{if(!drag)return;drag=null;st.classList.remove('drag');bk.style.transition='';if(moved<6&&!e.target.closest('button,a'))open?flip(1):setOpen(true)};
  st.addEventListener('pointerup',end);st.addEventListener('pointercancel',end)}
 
